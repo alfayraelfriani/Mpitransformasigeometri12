@@ -1,0 +1,475 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MATH RUSH</title>
+<meta name="claude:search" content="MATH RUSH adalah game endless runner 3D edukasi Transformasi Geometri untuk siswa SMA. Pemain berlari di tiga jalur, mengumpulkan koin, dan menjawab soal pilihan ganda A sampai E di empat dunia bertema berbeda. Mirip game runner kereta populer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;background:#0b0630;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}input{-webkit-user-select:text;user-select:text}button{touch-action:manipulation;font-family:inherit}
+#c{position:fixed;inset:0;width:100%;height:100%}
+.s{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));text-align:center;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}.s.on{display:flex}.s>:first-child{margin-top:auto}.s>:last-child{margin-bottom:auto}.s.low{pointer-events:none}.s.low .card{margin-top:auto;margin-bottom:0;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:10px;pointer-events:auto}.o{padding:8px 10px!important;font-size:14px!important;margin:4px 0!important}.og{display:block}
+.card{background:rgba(15,20,55,.88);border:2px solid #7c5cff;border-radius:18px;padding:14px;max-width:560px;width:100%}
+h1{font-size:clamp(28px,9vmin,52px);margin:0;color:#ffd23f;text-shadow:0 4px 0 #7c1d9e}h2{margin:4px 0}small{opacity:.8}
+.b{background:linear-gradient(#ffd23f,#ff9f1c);color:#2a1a00;border:0;border-radius:14px;padding:12px 18px;font-weight:800;font-size:16px;margin:3px;cursor:pointer;pointer-events:auto;box-shadow:0 4px 0 #a55d00}.b:active{transform:translateY(3px);box-shadow:none}.b.g{background:#2b3270;color:#fff;box-shadow:0 4px 0 #151a45}.b:disabled{opacity:.4}
+.o{display:block;width:100%;text-align:left;background:#fff;color:#1a1a3a;border:0;border-radius:12px;padding:10px 12px;margin:5px 0;font-weight:700;font-size:15px}.o.ok{background:#3ddc84}.o.no{background:#ff5a5a;color:#fff}
+input{padding:12px;border-radius:12px;border:2px solid #7c5cff;font-size:18px;width:100%;max-width:300px;text-align:center}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;font-weight:700;font-size:12px;text-shadow:0 1px 3px #000}#hud.on{display:block}
+#hud .l{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top))}#hud .r{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));text-align:right}
+#pb{position:absolute;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));height:8px;background:#0006;border-radius:6px}#pb i{display:block;height:100%;width:0;background:#ffd23f;border-radius:6px}
+#pw{position:absolute;left:max(10px,env(safe-area-inset-left));top:96px;font-size:13px}#pz{position:absolute;left:calc(50% - 24px);top:max(8px,env(safe-area-inset-top));width:48px;pointer-events:auto;padding:6px 0!important;margin:0!important}
+#toast{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:26px;font-weight:900;color:#ffd23f;text-shadow:0 3px 0 #000;pointer-events:none;opacity:0;transition:opacity .3s}
+.cf{position:fixed;top:-10px;width:9px;height:14px;animation:f 3s linear forwards;pointer-events:none;z-index:9}@keyframes f{to{transform:translateY(105vh) rotate(720deg)}}
+.rv{text-align:left;font-size:13px;margin:6px 0;padding:8px;border-radius:10px;background:#0006}
+#sMenu{justify-content:space-between;align-items:center;gap:8px;pointer-events:none;text-align:center}
+#sMenu>*{margin:0!important}
+#sMenu .pf,#sMenu .ttl,#sMenu .acts{pointer-events:auto;width:100%;max-width:520px}
+#sMenu .mid{flex:1;min-height:0;width:100%}
+.pf{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(14,10,52,.72);border:1.5px solid rgba(124,92,255,.65);border-radius:16px;padding:8px 12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+.av{width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(135deg,#ffd23f,#ff6ad5);display:grid;place-items:center;font-weight:900;color:#2a1a00;font-size:20px}
+.pi{min-width:0}.pi b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pi small{opacity:.85;font-size:12px}
+.st{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-weight:800;font-size:12px;white-space:nowrap}
+.logo{line-height:.88;filter:drop-shadow(0 6px 0 #3a0a6a)}
+.logo .m,.logo .r{font-size:clamp(46px,14vmin,88px);font-weight:900;font-style:italic;letter-spacing:3px}
+.logo .m{color:#ffd23f;text-shadow:0 0 22px rgba(255,210,63,.45)}
+.logo .r{background:linear-gradient(90deg,#00e5ff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tg{font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.9;margin-top:8px}
+.tp{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.tp i{font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.tp i:nth-child(1){color:#7df3ff}.tp i:nth-child(2){color:#ff9ae8}.tp i:nth-child(3){color:#ffc46b}.tp i:nth-child(4){color:#8dff9f}
+.play{width:100%;border:0;border-radius:18px;padding:16px;font-size:22px;font-weight:900;letter-spacing:3px;color:#2a1a00;background:linear-gradient(#ffe066,#ff9f1c);box-shadow:0 6px 0 #a55d00,0 0 28px rgba(255,170,30,.5);cursor:pointer;animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.03)}}.play:active{transform:translateY(4px);box-shadow:0 2px 0 #a55d00;animation:none}
+.tls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tl{background:rgba(20,24,70,.82);border:1.5px solid #7c5cff;border-radius:14px;color:#fff;padding:8px 4px;font-weight:800;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.tl span{font-size:22px}.tl:active{background:#3a2fa0}
+.chs,.tabs{display:flex;gap:6px;justify-content:center;margin:8px 0}.tabs{overflow-x:auto;justify-content:flex-start;padding-bottom:4px}
+.ch{flex:none;background:#2b3270;color:#fff;border:0;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer}.ch.on{background:#ffd23f;color:#2a1a00}
+#ri{margin-top:2px;font-size:15px}
+.lr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,.4);margin:4px 0;text-align:left}.lr.me{outline:2px solid #ffd23f}
+.mt{font-size:15px;line-height:1.45}.mt p{margin:6px 0}
+.fm{background:rgba(0,0,0,.5);border:1px solid #7c5cff;border-radius:10px;padding:9px 10px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;text-align:center}
+.ex{background:rgba(43,50,112,.6);border-left:4px solid #ffd23f;padding:8px 10px;border-radius:8px;margin:8px 0}
+.tb{width:100%;border-collapse:collapse;margin:6px 0}.tb td,.tb th{border:1px solid rgba(124,92,255,.5);padding:5px 8px;font-size:14px}.tb th{background:rgba(124,92,255,.3)}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.on{background:#ffd23f;width:22px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.play{animation:none}}
+@media (min-aspect-ratio:11/10){#sMenu .mid{display:none}#sMenu .pf,#sMenu .ttl,#sMenu .acts{width:min(50vw,520px);align-self:flex-end}#sMenu .ttl{margin-top:auto!important}#sMenu .acts{margin-bottom:auto!important}}
+@media (min-aspect-ratio:11/10) and (max-height:560px){.logo{display:flex;gap:10px;justify-content:center;align-items:baseline}.logo .m,.logo .r{font-size:34px}.tp{display:none}.tg{margin-top:2px}.tls{grid-template-columns:repeat(6,1fr);gap:5px}.tl{font-size:10px;padding:5px 2px}.tl span{font-size:17px}.play{padding:10px;font-size:18px}.pf{padding:5px 10px}.av{width:34px;height:34px;font-size:16px}}
+@media (min-aspect-ratio:11/10){
+.s.low{align-items:flex-end}
+.s.low .card{width:min(56vw,560px);margin-top:auto;margin-bottom:auto}
+}
+@media (min-aspect-ratio:11/10) and (max-height:560px){
+h1{font-size:28px}.s{gap:6px}.card{padding:10px}h2{font-size:18px;margin:2px 0}
+.b{padding:8px 14px;font-size:14px;margin:2px}
+#hud{font-size:11px}#pw{top:80px;font-size:11px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.og .o{margin:0!important;padding:6px 8px!important;font-size:13px!important}
+#qc p{margin:4px 0!important;font-size:14px!important}
+.rv{font-size:12px}
+}
+@media (max-width:360px){.b{padding:10px 12px;font-size:14px}.o{font-size:13px!important}}
+</style>
+<canvas id="c"></canvas>
+<div id="hud"><div class="l">MATH RUSH<br><span id="h1"></span></div><div class="r"><span id="h2"></span></div><div id="pw"></div><button class="b g" id="pz" style="padding:6px 12px">⏸</button><div id="pb"><i></i></div></div>
+<div id="toast"></div>
+
+<div class="s" id="sName"><h1>MATH RUSH</h1><small>Run Fast. Think Faster.</small><div class="card"><h2>Siapa namamu?</h2><input id="ni" maxlength="14" placeholder="Nama pemain"><div class="chs" id="kc"></div><input id="ri" maxlength="10" placeholder="Rombel (opsional, mis. IPA 2)"><br><button class="b" onclick="setName()">Lanjut</button></div></div>
+
+<div class="s low" id="sChar"><div class="card"><h2 id="cn"></h2><small id="cd"></small><br><button class="b g" onclick="cc(-1)">◀</button><button class="b g" onclick="P.rotation.y+=Math.PI">Putar</button><button class="b g" onclick="cc(1)">▶</button><br><button class="b" onclick="S.init=1;save();go('sMenu')">Pilih Karakter</button></div></div>
+
+<div class="s" id="sMenu">
+<div class="pf" onclick="go('sName');$('#ni').value=S.name;$('#ri').value=S.rb||'';kcU()"><div class="av" id="mav">?</div><div class="pi"><b id="mnm"></b><small id="mkl"></small></div><div class="st"><span id="mco"></span><span id="mst"></span></div></div>
+<div class="ttl"><div class="logo"><div class="m">MATH</div><div class="r">RUSH</div></div><div class="tg">Run Fast. Think Faster.</div><div class="tp"><i>Translasi</i><i>Refleksi</i><i>Rotasi</i><i>Dilatasi</i></div></div>
+<div class="mid"></div>
+<div class="acts"><button class="play" onclick="mapScr()">▶ MAIN</button><div class="tls"><button class="tl" onclick="matPick()"><span>📘</span>Materi</button><button class="tl" onclick="lb(0,'sMenu')"><span>🏆</span>Peringkat</button><button class="tl" onclick="go('sChar');cs()"><span>🎒</span>Karakter</button><button class="tl" onclick="info('Tujuan Pembelajaran')"><span>🎯</span>Tujuan</button><button class="tl" onclick="info('Cara Bermain')"><span>🎮</span>Cara Main</button><button class="tl" onclick="go('sSet')"><span>⚙️</span>Atur</button></div></div>
+</div>
+
+<div class="s" id="sInfo"><div class="card" style="text-align:left"><h2 id="it"></h2><div id="ib"></div><center><button class="b" onclick="go('sMenu')">Kembali</button></center></div></div>
+<div class="s" id="sSet"><div class="card"><h2>Pengaturan</h2><button class="b g" id="sb" onclick="S.snd=!S.snd;save();sbU()"></button><br>Volume <input type="range" min="0" max="1" step=".1" id="vol" style="width:60%" oninput="S.vol=+this.value;save()"><br><button class="b" onclick="go(G&&G.on?'sPause':'sMenu')">Kembali</button></div></div>
+<div class="s" id="sMap"><h2>Pilih Dunia</h2><div id="mc" class="card"></div><button class="b g" onclick="go('sMenu')">Menu Utama</button></div>
+<div class="s" id="sIntro"><div class="card" id="ic"></div></div>
+<div class="s low" id="sQ"><div class="card" id="qc"></div></div>
+<div class="s" id="sPause"><div class="card"><h2>Jeda</h2><button class="b" onclick="pause()">Lanjut</button><button class="b g" onclick="begin(G.wi)">Ulang</button><button class="b g" onclick="go('sSet')">Pengaturan</button><button class="b g" onclick="quit()">Peta Dunia</button></div></div>
+<div class="s" id="sOver"><div class="card"><h2>Game Over 💥</h2>Nyawa habis!<br><button class="b" onclick="begin(G.wi)">Coba Lagi</button><button class="b g" onclick="quit()">Peta Dunia</button></div></div>
+<div class="s" id="sRes"><div class="card" id="rc"></div></div>
+<div class="s" id="sRev"><div class="card" id="rv" style="max-height:92vh;overflow:auto"></div></div>
+
+<div class="s" id="sMat"><div class="card" id="mb" style="text-align:left"></div></div>
+<div class="s" id="sLb"><div class="card"><h2>🏆 Papan Peringkat</h2><div class="tabs" id="lt"></div><div id="ll"></div><small>Skor tersimpan di perangkat ini.</small><br><button class="b" onclick="go(lbB)">Kembali</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if(typeof THREE==='undefined'){document.body.insertAdjacentHTML('beforeend','<div class="s on"><div class="card"><h2>Gagal memuat grafik 3D</h2><p>Periksa koneksi internet, lalu muat ulang halaman.</p><button class="b" onclick="location.reload()">Muat Ulang</button></div></div>');throw new Error('three.js missing')}
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),sh=a=>a.sort(()=>Math.random()-.5);
+let S={name:'',ch:0,done:[0,0,0,0],best:[0,0,0,0],coins:0,snd:true,vol:.6,st:[null,null,null,null],kl:'X',rb:'',seen:[0,0,0,0],lb:{},init:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('mr')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mr',JSON.stringify(S))}catch(e){}};
+const go=id=>{document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id===id));if(id=='sMenu')menuU()};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),klS=()=>S.kl+(S.rb?' '+S.rb:'');
+/* ===== SOAL (5 opsi A-E) ===== */
+const PT=(x,y)=>`(${x}, ${y})`,V=(a,b)=>`⟨${a}, ${b}⟩`,nz=(a,b)=>{let v;do v=RI(a,b);while(!v);return v};
+function q(t,a,ds,e){a=String(a);let o=[...new Set(ds.map(String))].filter(d=>d!==a);sh(o);o=o.slice(0,4);let n=1;while(o.length<4)o.push(a+'\u2032'.repeat(n++));o.push(a);sh(o);return{t,o,a:o.indexOf(a),e}}
+const pq=(t,x,y,rx,ry,e)=>q(t,PT(rx,ry),[[x,-y],[-x,y],[-x,-y],[y,x],[y,-x],[-y,x],[x,y],[ry,rx],[-rx,ry],[rx,-ry],[rx+1,ry],[rx,ry+1]].map(a=>PT(...a)),e);
+const nq=(t,a,e)=>q(t,a,[a+1,a-1,a+2,a-2,-a,a*2,a+3,a-3,a/2],e);
+const vq=(t,a,b,e)=>q(t,V(a,b),[V(b,a),V(-a,b),V(a,-b),V(-a,-b),V(a+1,b),V(a,b+1),V(a-1,b)],e);
+const xt=(t,a,ds,e)=>q(t,a,ds,e);
+const GQ=[[
+()=>{let x=nz(-6,6),y=nz(-6,6),a=nz(-5,5),b=nz(-5,5);return pq(`Titik A${PT(x,y)} ditranslasi oleh T = ${V(a,b)}. Bayangan A' adalah ...`,x,y,x+a,y+b,`(x+a, y+b) = ${PT(x+a,y+b)}.`)},
+()=>xt('Pernyataan yang benar tentang translasi adalah ...','Bentuk dan ukuran bangun tidak berubah',['Bangun menjadi lebih besar','Bangun berputar pada pusatnya','Bangun menjadi bayangan cermin','Hanya ukuran bangun yang berubah'],'Translasi hanya menggeser; bentuk, ukuran, dan arah tetap.'),
+()=>{let x=nz(-6,6),y=nz(-6,6),a=RI(2,6),b=RI(2,6);return pq(`Robot di ${PT(x,y)} bergerak ${a} satuan ke kiri dan ${b} satuan ke atas. Posisi barunya ...`,x,y,x-a,y+b,`Kiri berarti x berkurang: (${x}-${a}, ${y}+${b}) = ${PT(x-a,y+b)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5),a=nz(-6,6),b=nz(-6,6);return vq(`Titik A${PT(x,y)} bergeser ke A'${PT(x+a,y+b)}. Vektor translasinya ...`,a,b,`T = A' - A = ${V(a,b)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5),a=nz(-5,5),b=nz(-5,5);return pq(`Hasil translasi ${V(a,b)} adalah titik ${PT(x+a,y+b)}. Titik asalnya ...`,x+a,y+b,x,y,`Titik asal = (x'-a, y'-b) = ${PT(x,y)}.`)},
+()=>{let x=nz(-4,4),y=nz(-4,4),a=nz(-4,4),b=nz(-4,4),u=nz(-5,5),v=nz(-5,5);return pq(`Translasi memetakan A${PT(x,y)} ke A'${PT(x+a,y+b)}. Dengan translasi sama, bayangan B${PT(u,v)} adalah ...`,u,v,u+a,v+b,`T = ${V(a,b)}, maka B' = ${PT(u+a,v+b)}.`)},
+()=>{let x=nz(-4,4),y=nz(-4,4),a=nz(-3,3),b=nz(-3,3),c=nz(-3,3),d=nz(-3,3);return pq(`Titik ${PT(x,y)} ditranslasi ${V(a,b)} lalu ${V(c,d)}. Bayangan akhirnya ...`,x,y,x+a+c,y+b+d,`Jumlahkan: ${V(a+c,b+d)}, hasil ${PT(x+a+c,y+b+d)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5),a=nz(-5,5),b=nz(-5,5);return nq(`Titik ${PT(x,y)} ditranslasi ${V('a','b')} menjadi ${PT(x+a,y+b)}. Nilai a + b = ...`,a+b,`a=${a}, b=${b}, jadi a+b=${a+b}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5),a=nz(-3,3),b=nz(-3,3),c=nz(-3,3),d=nz(-3,3);return pq(`Drone di ${PT(x,y)} bergeser ${V(a,b)}, lalu ${V(c,d)}, lalu ${V(-a,-b)}. Posisi akhirnya ...`,x,y,x+c,y+d,`Total ${V(c,d)} karena ${V(a,b)} dan ${V(-a,-b)} saling meniadakan. Hasil ${PT(x+c,y+d)}.`)},
+()=>{let x=nz(-4,4),y=nz(-4,4),a=nz(-4,4),b=nz(-4,4),c=nz(-4,4),d=nz(-4,4);return vq(`A${PT(x,y)} ditranslasi T1 menjadi A', lalu ditranslasi ${V(c,d)} menjadi ${PT(x+a+c,y+b+d)}. Vektor T1 ...`,a,b,`T1 = akhir - awal - T2 = ${V(a,b)}.`)}],
+[
+()=>{let x=nz(-7,7),y=nz(-7,7);return pq(`Bayangan ${PT(x,y)} oleh refleksi terhadap sumbu-X ...`,x,y,x,-y,'Sumbu-X: (x, y) → (x, -y).')},
+()=>{let x=nz(-7,7),y=nz(-7,7);return pq(`Bayangan ${PT(x,y)} oleh refleksi terhadap sumbu-Y ...`,x,y,-x,y,'Sumbu-Y: (x, y) → (-x, y).')},
+()=>xt('Refleksi terhadap sumbu-X mengubah ...','Tanda koordinat y',['Tanda koordinat x','Kedua tanda koordinat','Nilai x dan y bertukar','Tidak ada yang berubah'],'Sumbu-X: y menjadi -y, x tetap.'),
+()=>{let x=nz(-7,7),y=nz(-7,7);return pq(`Bayangan ${PT(x,y)} oleh refleksi terhadap titik pusat O ...`,x,y,-x,-y,'Titik O: (x, y) → (-x, -y).')},
+()=>{let x=nz(-7,7),y=nz(-7,7);return pq(`Bayangan ${PT(x,y)} oleh refleksi terhadap garis y = x ...`,x,y,y,x,'Garis y=x: (x, y) → (y, x).')},
+()=>{let x=nz(-7,7),y=nz(-7,7);return pq(`Bayangan ${PT(x,y)} oleh refleksi terhadap garis y = -x ...`,x,y,-y,-x,'Garis y=-x: (x, y) → (-y, -x).')},
+()=>{let x=nz(-5,5),y=nz(-5,5),h=nz(-3,4);return pq(`Bayangan ${PT(x,y)} oleh refleksi terhadap garis x = ${h} ...`,x,y,2*h-x,y,`x' = 2h - x = ${2*h-x}; y tetap.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Titik ${PT(x,y)} direfleksi terhadap sumbu-X, lalu terhadap garis y = x. Hasil akhir ...`,x,y,-y,x,`Sumbu-X: ${PT(x,-y)}; lalu y=x: ${PT(-y,x)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Bayangan suatu titik oleh refleksi terhadap garis y = -x adalah ${PT(-y,-x)}. Titik asalnya ...`,-y,-x,x,y,`Refleksi y=-x adalah kebalikan dirinya: (x', y') → (-y', -x') = ${PT(x,y)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Kuda di ${PT(x,y)} dicerminkan terhadap sumbu-X lalu sumbu-Y. Posisi akhir ...`,x,y,-x,-y,`${PT(x,-y)} lalu ${PT(-x,-y)}; setara refleksi terhadap titik O.`)}],
+[
+()=>{let x=nz(-6,6),y=nz(-6,6);return pq(`Titik ${PT(x,y)} diputar 90° berlawanan arah jarum jam terhadap O. Bayangan ...`,x,y,-y,x,'Rotasi 90° (CCW): (x, y) → (-y, x).')},
+()=>{let x=nz(-6,6),y=nz(-6,6);return pq(`Titik ${PT(x,y)} diputar 90° searah jarum jam terhadap O. Bayangan ...`,x,y,y,-x,'Rotasi 90° (CW): (x, y) → (y, -x).')},
+()=>{let x=nz(-6,6),y=nz(-6,6);return pq(`Titik ${PT(x,y)} diputar 180° terhadap O. Bayangan ...`,x,y,-x,-y,'Rotasi 180°: (x, y) → (-x, -y).')},
+()=>{let x=nz(-6,6),y=nz(-6,6);return pq(`Titik ${PT(x,y)} diputar 270° berlawanan arah jarum jam terhadap O. Bayangan ...`,x,y,y,-x,'Rotasi 270° (CCW) sama dengan 90° CW: (x, y) → (y, -x).')},
+()=>{let x=nz(-6,6),y=nz(-6,6);return pq(`Titik ${PT(x,y)} diputar 450° berlawanan arah jarum jam terhadap O. Bayangan ...`,x,y,-y,x,'450° = 360° + 90°, jadi sama dengan 90° CCW: (-y, x).')},
+()=>{let x=nz(-4,4),y=nz(-4,4),a=nz(-3,3),b=nz(-3,3);return pq(`Titik ${PT(x,y)} diputar 90° CCW terhadap pusat ${PT(a,b)}. Bayangan ...`,x,y,a-(y-b),b+(x-a),`x' = a-(y-b) = ${a-(y-b)}, y' = b+(x-a) = ${b+(x-a)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Hasil rotasi 90° CCW terhadap O adalah ${PT(-y,x)}. Titik asalnya ...`,-y,x,x,y,`Balik rotasi: (x', y') → (y', -x') = ${PT(x,y)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Titik ${PT(x,y)} diputar 90° CCW lalu 180° terhadap O. Bayangan akhir ...`,x,y,y,-x,`Total 270° CCW: ${PT(y,-x)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Titik ${PT(x,y)} diputar 90° CCW terhadap O lalu direfleksi terhadap sumbu-X. Hasil ...`,x,y,-y,-x,`${PT(-y,x)} lalu sumbu-X: ${PT(-y,-x)}.`)},
+()=>{let x=nz(-4,4),y=nz(-4,4),a=nz(-3,3),b=nz(-3,3);return pq(`Pilar di ${PT(x,y)} berputar 180° terhadap pusat ${PT(a,b)}. Posisi barunya ...`,x,y,2*a-x,2*b-y,`(2a-x, 2b-y) = ${PT(2*a-x,2*b-y)}.`)}],
+[
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Titik ${PT(x,y)} didilatasi [O, 2]. Bayangan ...`,x,y,2*x,2*y,'(x, y) → (kx, ky) dengan k=2.')},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Titik ${PT(x,y)} didilatasi [O, 3]. Bayangan ...`,x,y,3*x,3*y,'Kalikan kedua koordinat dengan 3.')},
+()=>xt('Dilatasi dengan faktor skala k = 1/2 menyebabkan bangun ...','Mengecil',['Membesar','Ukurannya tetap','Membesar dan berbalik arah','Hanya bergeser'],'0 < |k| < 1 berarti pengecilan.'),
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Titik ${PT(x,y)} didilatasi [O, -2]. Bayangan ...`,x,y,-2*x,-2*y,'k negatif: bayangan di seberang pusat, ukuran |k| kali.')},
+()=>{let x=nz(-4,4)*2,y=nz(-4,4)*2;return pq(`Titik ${PT(x,y)} didilatasi [O, 1/2]. Bayangan ...`,x,y,x/2,y/2,`Kalikan 1/2: ${PT(x/2,y/2)}.`)},
+()=>{let x=nz(-4,4),y=nz(-4,4),k=nz(-3,4);return nq(`Dilatasi [O, k] memetakan ${PT(x,y)} ke ${PT(k*x,k*y)}. Nilai k = ...`,k,`k = x'/x = ${k}.`)},
+()=>{let x=nz(-4,4),y=nz(-4,4),a=nz(-2,2),b=nz(-2,2);return pq(`Titik ${PT(x,y)} didilatasi 2 kali terhadap pusat ${PT(a,b)}. Bayangan ...`,x,y,a+2*(x-a),b+2*(y-b),`x' = a + k(x-a) = ${a+2*(x-a)}, y' = b + k(y-b) = ${b+2*(y-b)}.`)},
+()=>{let L=RI(2,9),k=RI(2,4);return nq(`Luas persegi panjang ${L} satuan² didilatasi dengan k = ${k}. Luas bayangan ...`,L*k*k,`Luas berubah k² kali: ${L}×${k*k} = ${L*k*k}.`)},
+()=>{let x=nz(-4,4),y=nz(-4,4);return pq(`Pesawat di ${PT(x,y)} didilatasi [O, 2] lalu [O, -1]. Posisi akhir ...`,x,y,-2*x,-2*y,`Total k = 2×(-1) = -2: ${PT(-2*x,-2*y)}.`)},
+()=>{let x=nz(-5,5),y=nz(-5,5);return pq(`Bayangan titik oleh dilatasi [O, -3] adalah ${PT(-3*x,-3*y)}. Titik asalnya ...`,-3*x,-3*y,x,y,`Bagi dengan k=-3: ${PT(x,y)}.`)}]];
+/* ===== DUNIA ===== */
+const WD=[
+{n:'Translation City',c:0x1a1050,f:0x2b1a7a,gr:0x1b1f4a,ln:0x00e5ff,ch:'Robot Keamanan',d:'Kota futuristik dengan jalur kereta neon. Segalanya bergeser dari satu posisi ke posisi lain: itulah translasi!'},
+{n:'Reflection Wild West',c:0xff9a4d,f:0xffb36b,gr:0xc9893f,ln:0x7a3b1a,ch:'Kuda & Koboi Rival',d:'Kota koboi di tengah gurun saat matahari terbenam. Bayangan dan simetri ada di mana-mana, seperti cermin!'},
+{n:'Rotation Ancient Egypt',c:0xf5c26b,f:0xe8b25a,gr:0xd9b26a,ln:0x2a3b7a,ch:'Penjaga Batu Raksasa',d:'Piramida, kuil, dan jebakan berputar. Berhati-hatilah, semuanya berotasi!'},
+{n:'Dilation Galaxy',c:0x0b0630,f:0x1a0b4d,gr:0x241a5e,ln:0xff4fd8,ch:'Drone Alien',d:'Petualangan di luar angkasa. Objek membesar dan mengecil mengikuti faktor skala!'}];
+/* ===== 3D ===== */
+const MOB=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+function mkRen(){try{return new THREE.WebGLRenderer({antialias:!MOB,canvas:$('#c'),powerPreference:'high-performance'})}catch(e){document.body.insertAdjacentHTML('beforeend','<div class="s on"><div class="card"><h2>WebGL tidak tersedia</h2><p>Perangkat atau browser ini belum mendukung grafik 3D. Coba browser lain (Chrome/Safari terbaru).</p></div></div>');throw e}}
+const T=THREE,ren=mkRen(),sc=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.1,300);
+let PR=Math.min(window.devicePixelRatio||1,MOB?1.5:2);ren.setPixelRatio(PR);
+sc.add(new T.HemisphereLight(0xffffff,0x556677,.95));const dl=new T.DirectionalLight(0xffffff,.7);dl.position.set(5,10,5);sc.add(dl);
+let VOn=false;
+function rs(){const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);ren.setSize(w,h);cam.aspect=w/h;cam.fov=cam.aspect<1?78:60;cam.clearViewOffset();VOn=false;cam.updateProjectionMatrix()}
+function vo(on){on=on&&cam.aspect>1.1;if(on===VOn)return;VOn=on;if(on){const W=innerWidth,H=innerHeight;cam.setViewOffset(W,H,W*.2,0,W,H)}else cam.clearViewOffset();cam.updateProjectionMatrix()}
+addEventListener('resize',rs);addEventListener('orientationchange',()=>{rs();setTimeout(rs,250);setTimeout(rs,700)});if(window.visualViewport)visualViewport.addEventListener('resize',rs);rs();
+const M=(c,e)=>new T.MeshLambertMaterial({color:c,emissive:e||0});
+const box=(w,h,d,c,y,e,x)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),M(c,e));m.position.set(x||0,y==null?h/2:y,0);return m};
+const cyl=(r,h,c,y,e)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,h,14),M(c,e));m.position.y=y==null?h/2:y;return m};
+const sph=(r,c,y,e,g)=>{const m=new T.Mesh(g||new T.SphereGeometry(r,16,12),M(c,e));m.position.y=y;return m};
+function txt(s,c){const k=document.createElement('canvas');k.width=512;k.height=128;const x=k.getContext('2d');x.fillStyle='#111a';x.fillRect(0,0,512,128);x.fillStyle=c;x.font='bold 70px sans-serif';x.textAlign='center';x.fillText(s,256,92);return new T.Mesh(new T.PlaneGeometry(7,1.75),new T.MeshBasicMaterial({map:new T.CanvasTexture(k),transparent:true}))}
+const CHX=1;const CH=[['Alex','Hoodie streetwear + backpack',0x3b5bff,0x222c55,0xf2c9a0,0x2b1b12,0,1,0,0],['Maya','Sporty jacket, energik',0xff4fa3,0x2c2c6e,0xf2c9a0,0x5a2a12,0,0,1,0],['Rio','Cap & jaket urban explorer',0xe53935,0x30343a,0xc99a6e,0x1b1b1b,1,0,0,0],['Zara','Outfit futuristik neon',0x1a1f3a,0x1a1f3a,0xe8bf9a,0x00e5ff,0,0,1,0x00e5ff],['Kai','Explorer + ransel kecil',0xb08a4a,0x5b4a2a,0xd8a878,0x3a2a1a,2,1,0,0]];
+function mkChar(i){const[n,d,top,bot,sk,hr,hat,pk,pn,gl]=CH[i],g=new T.Group(),p=g.userData;
+const part=(w,h,dd,c,x,y,z,par,e)=>{const m=box(w,h,dd,c,0,e);m.position.set(x,y,z);(par||g).add(m);return m};
+part(.8,.9,.45,top,0,1.5,0,g,gl);const hd=sph(.38,sk,2.35);g.add(hd);g.add(sph(.4,hr,2.42,0,new T.SphereGeometry(.4,12,8,0,6.3,0,1.7)));
+if(hat==1)part(.78,.18,.78,0xffcc00,0,2.75,0);if(hat==2){part(1.1,.08,1.1,0xc8a96a,0,2.7,0);part(.6,.25,.6,0xc8a96a,0,2.85,0)}
+if(pk)part(.6,.7,.3,0xff8800,0,1.5,.38);if(pn)part(.2,.5,.2,hr,0,2.2,.42);
+[-1,1].forEach(s=>{const l=new T.Group();l.position.set(s*.2,1,0);part(.3,1,.3,bot,0,-.5,0,l);part(.34,.15,.45,[0xff5722,0x00e676,0xffffff,0xff00ff,0x795548][i],0,-.98,.05,l);g.add(l);p[s<0?'L':'R']=l;
+const a=new T.Group();a.position.set(s*.55,1.85,0);part(.22,.8,.22,top,0,-.4,0,a);part(.2,.2,.2,sk,0,-.85,0,a);g.add(a);p[s<0?'AL':'AR']=a});
+part(.05,.8,.02,0xeeeeee,0,1.5,-.23);part(.25,.2,.02,bot,-.22,1.3,-.23);part(.2,.2,.02,[0xff8800,0xffee00,0x00e5ff,0xff3df0,0xe53935][i],.2,1.75,-.23,g,gl);
+[p.AL,p.AR].forEach(a=>part(.27,.12,.27,[0xff8800,0xffee00,0x333333,0x00e5ff,0x8b5a2b][i],0,-.65,0,a));
+const tor=(r,c,y,e)=>{const t=new T.Mesh(new T.TorusGeometry(r,.06,8,16),M(c,e));t.rotation.x=1.5;t.position.y=y;g.add(t);return t};
+if(i==0){tor(.34,0x222222,2.05);part(.15,.25,.15,0xff8800,-.38,2,0);part(.15,.25,.15,0xff8800,.38,2,0);g.add(sph(.42,0xff8800,2.55,0,new T.SphereGeometry(.42,12,8,0,6.3,0,1.3)))}
+if(i==1){part(.16,.1,.1,0xffee00,-.38,2.55,-.1);part(.16,.1,.1,0x00e5ff,.38,2.5,-.1);part(.5,.5,.25,0xffee00,0,1.6,.34)}
+if(i==2){part(.12,1.3,.05,0x5a3a1a,0,1.5,-.24).rotation.z=.7;part(.35,.3,.2,0x5a3a1a,.4,1.1,-.1);tor(.22,0xffd23f,1.95);[p.AL,p.AR].forEach(a=>part(.24,.22,.24,0x222222,0,-.85,0,a))}
+if(i==3){part(.7,.18,.1,0x00e5ff,0,2.38,-.36,g,0x00e5ff);tor(.4,0x00e5ff,2.4,0x00e5ff);part(.55,.8,.3,0x222244,0,1.5,.38);part(.08,.7,.32,0x00e5ff,0,1.5,.4,g,0x00e5ff);[p.L,p.R].forEach(l=>part(.06,.9,.32,0x00e5ff,0,-.5,0,l,0x00e5ff))}
+if(i==4){part(.8,.12,.8,0xe53935,0,2.62,0);part(.85,.14,.5,0x5a3a1a,0,1.1,0);part(.2,.2,.2,0x8b5a2b,.4,1.1,-.25);const m=cyl(.18,.7,0x3a6a3a,1.95);m.rotation.z=1.57;m.position.z=.4;g.add(m)}
+p.fl=new T.Mesh(new T.ConeGeometry(.25,1,8),M(0xff9a00,0xff6600));p.fl.position.set(0,1.0,.45);p.fl.rotation.x=Math.PI;p.fl.visible=false;g.add(p.fl);
+p.sh=new T.Mesh(new T.SphereGeometry(1.7,16,12),new T.MeshBasicMaterial({color:0x40c4ff,transparent:true,opacity:.3}));p.sh.position.y=1.4;p.sh.visible=false;g.add(p.sh);return g}
+let P,wg,gnd,sky,chs,gM,fM,G=null,tm=0;
+function setChar(i){S.ch=i;if(P)sc.remove(P);P=mkChar(i);P.position.set(0,0,0);sc.add(P);save()}
+function cc(d){setChar((S.ch+d+5)%5);cs()}function cs(){$('#cn').textContent=CH[S.ch][0];$('#cd').textContent=CH[S.ch][1]}
+/* ===== LOBI 3D ===== */
+const lob=new T.Group();sc.add(lob);
+const LBG=(()=>{const c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#12063f');g.addColorStop(.6,'#3b1a8c');g.addColorStop(1,'#c2308f');x.fillStyle=g;x.fillRect(0,0,2,256);return new T.CanvasTexture(c)})();
+(()=>{const A=(m,x,y,z)=>{m.position.set(x,y,z);lob.add(m);return m},tag=(s,c,x,y,z)=>{const t=txt(s,c);t.scale.setScalar(.2);return A(t,x,y,z)};
+A(cyl(1.6,.3,0x2b1a7a,0,0x1a0a5a),0,-.15,0);
+const r1=new T.Mesh(new T.TorusGeometry(1.62,.07,8,48),M(0x00e5ff,0x00e5ff));r1.rotation.x=Math.PI/2;A(r1,0,.02,0);
+const r2=new T.Mesh(new T.TorusGeometry(2.2,.05,8,48),M(0xff4fd8,0xff4fd8));r2.rotation.x=Math.PI/2;A(r2,0,-.1,0);
+const ar=new T.Group(),sh=box(.9,.18,.18,0x00e5ff,0,0x00aacc),co=new T.Mesh(new T.ConeGeometry(.28,.5,10),M(0x00e5ff,0x00aacc));co.position.x=.7;co.rotation.z=-Math.PI/2;ar.add(sh,co);A(ar,-2.1,3.7,-1.2);
+const mi=new T.Group();[-1,1].forEach(s=>{const c=new T.Mesh(new T.ConeGeometry(.3,.6,3),M(0xff4fd8,0xaa1188));c.position.x=s*.5;c.rotation.z=-s*Math.PI/2;mi.add(c)});mi.add(box(.04,1.1,.5,0xffffff,0,0x888888));A(mi,2.1,3.3,-1.2);
+const ro=new T.Group(),cb=box(.22,.22,.22,0xffee00,0,0xaa8800);cb.position.x=.5;ro.add(new T.Mesh(new T.TorusGeometry(.5,.1,8,20),M(0xffa000,0xcc6600)),cb);A(ro,-2.2,1.5,-1.0);
+const di=box(.5,.5,.5,0x7dff9f,0,0x228844);A(di,2.2,1.3,-1.0);
+tag('⟨a, b⟩','#7df3ff',-2.1,3.0,-1.2);tag('y = x','#ff9ae8',2.1,2.5,-1.2);tag('90°','#ffc46b',-2.2,.7,-1.0);tag('k = 2','#8dff9f',2.2,.5,-1.0);
+const pts=[];for(let i=0;i<260;i++)pts.push(R(-30,30),R(-5,30),R(-45,-8));const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));lob.add(new T.Points(gg,new T.PointsMaterial({color:0xffffff,size:.25})));
+lob.userData.an=t=>{r1.scale.setScalar(1+.03*Math.sin(t*3));r2.scale.setScalar(1+.02*Math.sin(t*2));ar.position.x=-2.1+Math.sin(t*1.6)*.35;ar.position.y=3.7+Math.sin(t*1.1)*.12;mi.rotation.y=t*1.2;ro.rotation.z=t*1.5;ro.position.y=1.5+Math.sin(t*1.1)*.15;di.rotation.x=t;di.rotation.y=t*1.3;di.scale.setScalar(1+.25*Math.sin(t*2))}})();
+/* ===== AUDIO ===== */
+let AC;const au=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}};
+function tone(f,d=.1,ty='square',v=.12,t0=0){if(!AC||!S.snd)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v*S.vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+const FX={jump:()=>tone(420,.15),coin:()=>{tone(880,.08,'sine',.2);tone(1320,.1,'sine',.2,.07)},hit:()=>tone(90,.3,'sawtooth',.3),pw:()=>[500,700,900].forEach((f,i)=>tone(f,.1,'triangle',.2,i*.07)),ok:()=>[523,659,784].forEach((f,i)=>tone(f,.15,'sine',.25,i*.1)),no:()=>tone(150,.4,'sawtooth',.25),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.25,i*.12)),step:()=>tone(80,.04,'triangle',.06)};
+const SCL=[[0,3,7,10],[0,4,7,9],[0,3,5,7,10],[0,2,7,9,12]],WF=['square','triangle','sawtooth','sine'];let mi=0;
+const MENU=[0,4,7,12,7,4,9,5];
+setInterval(()=>{if(!AC||!S.snd)return;if(G&&G.on){if(G.mode=='pause'||G.mode=='over'||G.mode=='gate')return;const a=SCL[G.wi],n=a[mi++%a.length];tone(165*Math.pow(2,n/12)*(mi%8<4?1:1.5),.22,WF[G.wi],.12);if(mi%2==0)tone(82*Math.pow(2,a[0]/12),.2,'triangle',.16)}else tone(262*Math.pow(2,MENU[mi++%8]/12),.25,'triangle',.12)},260);
+addEventListener('pointerdown',au);
+function sbU(){$('#sb').textContent='Suara: '+(S.snd?'ON':'OFF');$('#vol').value=S.vol}
+/* ===== UI & ALUR ===== */
+function setName(){const v=$('#ni').value.trim();if(!v)return;S.name=v;S.rb=$('#ri').value.trim();save();au();if(S.init)go('sMenu');else{go('sChar');cs()}}
+function kcU(){$('#kc').innerHTML=['X','XI','XII'].map(k=>`<button class="ch ${S.kl==k?'on':''}" onclick="S.kl='${k}';kcU()">Kelas ${k}</button>`).join('')}
+function menuU(){$('#mav').textContent=(S.name||'?').trim().charAt(0).toUpperCase();$('#mnm').textContent=S.name;$('#mkl').textContent='Kelas '+klS()+' · '+CH[S.ch][0];$('#mco').textContent='🪙 '+S.coins;$('#mst').textContent='⭐ '+S.st.reduce((a,x)=>a+(x?x.stars:0),0)+'/12'}
+function info(t){$('#it').textContent=t;$('#ib').innerHTML={'Tujuan Pembelajaran':'<ol><li>Memahami konsep dasar transformasi geometri.</li><li>Menentukan hasil translasi titik/bangun.</li><li>Menentukan hasil refleksi terhadap berbagai garis.</li><li>Menentukan hasil rotasi dengan sudut tertentu.</li><li>Menentukan hasil dilatasi berdasarkan faktor skala.</li><li>Menyelesaikan masalah sehari-hari dengan transformasi.</li></ol>','Materi Ringkas':'<p><b>Translasi</b>: (x,y) → (x+a, y+b)</p><p><b>Refleksi</b>: sumbu-X (x,-y); sumbu-Y (-x,y); titik O (-x,-y); y=x (y,x); y=-x (-y,-x)</p><p><b>Rotasi</b> pusat O: 90° CCW (-y,x); 90° CW (y,-x); 180° (-x,-y); 270° CCW (y,-x)</p><p><b>Dilatasi</b> [O,k]: (x,y) → (kx, ky). |k|>1 membesar, 0<|k|<1 mengecil, k negatif berbalik arah.</p>','Cara Bermain':'<p>⬅️➡️ pindah jalur · ⬆️/Spasi lompat · ⬇️ geser (slide) · P/Esc jeda.<br>HP: swipe kiri/kanan/atas/bawah.</p><p>Hindari rintangan, kumpulkan koin & power-up (🧲 magnet, 🚀 jetpack, 👟 sneakers, ✖2 pengali, 🛡 perisai).</p><p>Di Math Gate, pilih jawaban A–E (klik atau tekan A–E / 1–5). Benar +100, salah −30. 10 soal per dunia, lalu lari ke garis finish!</p>'}[t];go('sInfo')}
+function mapScr(){let h='';WD.forEach((w,i)=>{const u=i==0||S.done[i-1];h+=`<button class="b ${u?'':'g'}" style="display:block;width:100%" ${u?'':'disabled'} onclick="intro(${i})">${u?'':'🔒 '}${i+1}. ${w.n} ${S.done[i]?'✅ ★'+(S.st[i]?S.st[i].stars:0):''}<br><small>Skor terbaik: ${S.best[i]}</small></button>`});$('#mc').innerHTML=h;go('sMap')}
+function intro(i){const w=WD[i];$('#ic').innerHTML=`<small>DUNIA ${i+1}/4</small><h2>${w.n}</h2><p>${w.d}</p><p>Pengejar: <b>${w.ch}</b></p><p>📘 Materi: <b>${TN[i]}</b> · ${MT[i].length} halaman singkat</p>${S.seen[i]?`<button class="b" onclick="begin(${i})">🏃 Langsung Lari</button><button class="b g" onclick="mat(${i},0,'play')">📖 Ulang Materi</button>`:`<button class="b" onclick="mat(${i},0,'play')">📖 Mulai Belajar</button>`}<button class="b g" onclick="mapScr()">Kembali</button>`;go('sIntro')}
+function toast(t,ms=1800){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e.t);e.t=setTimeout(()=>e.style.opacity=0,ms)}
+function confetti(n=70){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.style.left=R(0,100)+'vw';d.style.background=`hsl(${RI(0,360)} 90% 60%)`;d.style.animationDelay=R(0,1.5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+/* ===== BANGUN DUNIA ===== */
+function mkChaser(i){const g=new T.Group(),A=(m,x,y,z)=>{m.position.set(x||0,y,z||0);g.add(m);return m},B=(w,h,d,c,x,y,z,e)=>A(box(w,h,d,c,0,e||0),x,y,z),S=(r,c,x,y,z,e,geo)=>A(sph(r,c,0,e||0,geo),x,y,z);
+if(i==0){B(1.5,1.7,1.1,0xe53935,0,1.7,0,0x330000);B(1.1,.9,.9,0xf2f4f8,0,3.05,0,0x222222);B(.8,.28,.1,0x00e5ff,0,3.1,-.48,0x00e5ff);
+[-1,1].forEach(x=>{B(.4,.6,1.5,0x1b1d24,x*.95,.45,0);B(.35,1.2,.35,0x2b2f3a,x*1.0,1.9,-.2);B(.45,.45,.45,0xffd23f,x*1.0,1.2,-.35,0x886600)});
+B(.5,.5,.1,0xffee00,0,1.9,-.58,0xffcc00);B(.1,.5,.1,0x999999,0,3.75,0);S(.14,0xffee00,0,4.05,0,0xffaa00);
+const sr=new T.Group();sr.position.set(0,3.7,0);sr.add(at(box(.18,.25,.4,0xff2020,0,0xff0000),-.12,.12,0),at(box(.18,.25,.4,0x2060ff,0,0x1040ff),.12,.12,0));g.add(sr);g.userData.sp=sr}
+else if(i==1){B(1.3,1.3,2.6,0x8b4a1f,0,1.7,0,0x1a0c00);B(.7,1.2,.8,0x8b4a1f,0,2.6,-1.5);B(.7,.6,1,0x9a5524,0,3.2,-2);B(.15,.4,.15,0x2a1405,-.25,3.7,-1.8);B(.15,.4,.15,0x2a1405,.25,3.7,-1.8);
+B(.2,1.1,.7,0x2a1405,0,3,-1.2);B(.25,1.1,.25,0x2a1405,0,1.9,1.5).rotation.x=.4;
+[-.4,.4].forEach(x=>{S(.09,0xff2a2a,x*.9,3.35,-2.48,0xff0000);[-.9,.9].forEach(z=>B(.3,1.2,.3,0x5a2f12,x,.6,z))});
+B(.8,1,.6,0xcc2b2b,0,3.3,.2,0x330000);S(.36,0xe0b090,0,4.1,.2);B(.7,.22,.1,0xffd23f,0,3.95,-.1,0x886600);B(1.2,.1,1.2,0x222222,0,4.45,.2);B(.55,.4,.55,0x222222,0,4.65,.2)}
+else if(i==2){B(2.4,2.6,1.6,0xc9a24d,0,2.4,0,0x2a1e00);B(2.7,.3,1.8,0xffd23f,0,3.75,0,0xaa8800);B(1.2,1.1,1.1,0xd8b45e,0,4.5,0,0x2a1e00);B(1.5,.35,1.3,0x2a3b7a,0,5.15,0,0x0a1030);
+[-1,1].forEach(x=>{B(.28,.2,.1,0xff6a00,x*.3,4.55,-.58,0xff4400);B(.9,2.2,.9,0xb8913f,x*1.8,2.5,0);B(1.1,1,1.1,0xd8b45e,x*1.8,1,-.2,0x2a1e00);B(.9,1.2,.9,0xa88340,x*.6,.6,0)});
+B(.5,.12,.1,0x3a2a10,0,4.15,-.58);S(.28,0x00e5ff,0,2.7,-.85,0x00aacc,new T.OctahedronGeometry(.3,0));B(.08,1.2,.05,0xffa000,.5,2.4,-.82,0xff7a00);B(.08,.9,.05,0xffa000,-.6,2.1,-.82,0xff7a00)}
+else{S(1.2,0x6b3df0,0,2.5,0,0x2a0a7a);S(.6,0xffffff,0,2.6,-.85,0x333333);S(.3,0x00ffcc,0,2.6,-1.28,0x00ffcc);S(.14,0x111111,0,2.6,-1.55);
+[-1,1].forEach(x=>{B(.08,.9,.08,0xaaaaff,x*.5,3.9,0);S(.15,0xffee00,x*.5,4.4,0,0xffcc00)});S(.55,0x00e5ff,0,1.4,0,0x00aacc).scale.y=.35;
+const rg=new T.Group();rg.position.y=2.5;const tr=new T.Mesh(new T.TorusGeometry(1.7,.14,8,28),M(0xff4fd8,0xff4fd8));tr.rotation.x=1.5;rg.add(tr);
+for(let k=0;k<4;k++){const l=sph(.14,0xffee00,0,0xffcc00);l.position.set(Math.cos(k*1.571)*1.7,0,Math.sin(k*1.571)*1.7);rg.add(l)}g.add(rg);g.userData.sp=rg}
+return g}
+function build(wi){if(wg)sc.remove(wg);if(chs)sc.remove(chs);wg=new T.Group();sc.add(wg);const w=WD[wi];sc.background=new T.Color(w.c);sc.fog=new T.Fog(w.f,50,150);
+gnd=new T.Group();gnd.add(box(14,.2,500,w.gr,-.1),box(120,.2,500,new T.Color(w.gr).multiplyScalar(.75).getHex(),-.18));[-3.3,-1.1,1.1,3.3].forEach(x=>gnd.add(box(.12,.05,500,w.ln,.02,w.ln,x)));wg.add(gnd);
+sky=new T.Group();wg.add(sky);if(wi==1||wi==2){const s=sph(wi==1?22:16,wi==1?0xff6a2a:0xfff2b0,28,wi==1?0xff5a1a:0xffe080);s.position.set(0,0,-230);sky.add(s)}
+if(wi==3||wi==0){const pts=[];for(let i=0;i<300;i++)pts.push(R(-160,160),R(10,120),R(-200,-40));const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));sky.add(new T.Points(gg,new T.PointsMaterial({color:0xffffff,size:wi==3?1.2:.7})))}
+if(wi==3){const s=sph(30,0xd94fff,40,0x6a1a9a);s.position.set(-70,0,-230);sky.add(s)}
+chs=mkChaser(wi);chs.scale.setScalar(.5);sc.add(chs)}
+const G3=(...c)=>{const g=new T.Group();c.forEach(x=>g.add(x));return g},at=(m,x,y,z)=>{m.position.set(x,y,z);return m},hc=()=>new T.Color().setHSL(R(.22,.4),.6,.45).getHex(),rc=()=>new T.Color().setHSL(Math.random(),.7,.55).getHex(),
+tree=()=>{const h=R(2,4);return G3(cyl(.3,h,0x6b4a2a),sph(0,hc(),h+1.2,0,new T.IcosahedronGeometry(R(1.3,2.2),0)))},
+rock=c=>sph(0,c,.5,0,new T.DodecahedronGeometry(R(.7,2.2))),
+lamp=c=>G3(cyl(.12,4.5,0x444444),sph(.4,c,4.6,c)),
+palm=()=>{const g=G3(cyl(.25,4,0x8b5a2b));for(let i=0;i<5;i++){const l=at(box(.4,.08,2.4,0x2f9e44),0,4,0);l.rotation.set(.5,i*1.26,0);g.add(l)}g.userData.an=['sway',1.5];return g},
+sign=(t,c,s)=>{const x=at(txt(t,c),0,3.8,0);x.rotation.y=-s*1.57;x.scale.setScalar(.6);const g=G3(cyl(.1,3.5,0x5a3a1a),x);g.userData.nr=1;return g},
+far=g=>{g.userData.far=1;return g},
+bd=s=>{const h=R(9,26),w=R(4,7),g=G3(box(w,h,R(4,7),[0x2a2f7a,0x4a2a8a,0x143a6a,0x5a1a7a][RI(0,3)],h/2,0x0a0a30));for(let i=0;i<8;i++)g.add(at(box(.1,.7,.9,[0xffee88,0x66ccff,0xff66cc][RI(0,2)],0,0xffee88),-s*(w/2+.05),R(2,h-1),R(-1.5,1.5)));g.add(at(box(.3,h*.8,.3,[0x00e5ff,0xff3df0][RI(0,1)],0,0x00e5ff),-s*(w/2+.1),h/2,2));g.userData.nr=1;return g},
+robot=s=>{const h=sph(.4,0xcfd8ff,1.9,0x112233),g=G3(box(.8,1,.6,0xcfd8ff,.9),h,at(box(.5,.12,.1,0x00e5ff,0,0x00e5ff),0,1.9,-.38));g.userData.an=['spin',2,h];return g},
+PL=[[bd,bd,bd,s=>sign(['NEON CITY','TRANSIT','GO! GO!','x + a'][RI(0,3)],['#0ff','#f0f','#ff0'][RI(0,2)],s),
+s=>{const g=G3(box(8,.8,10,0x555a8a,.4),at(box(8.4,.4,10.4,0x00e5ff,0,0x006677),0,3.2,0),at(box(.4,3,.4,0x777777),-3.6,1.5,-4),at(box(.4,3,.4,0x777777),3.6,1.5,-4));g.userData.nr=1;return g},
+s=>{const g=G3(cyl(.12,3.5,0x444444),at(sph(.25,0xff2222,3.3,0xff2222),0,3.3,0),at(sph(.25,0xffee00,2.9,0x887700),0,2.9,0),at(sph(.25,0x22ff66,2.5,0x22ff66),0,2.5,0));g.userData.an=['flick',1,g.children[3]];return g},
+robot,s=>{const g=G3(at(box(3,.7,1.4,0xff3df0,0,0xaa1188),0,7,0),at(box(1.4,.5,1,0x00e5ff,0,0x006688),0,7.5,0));g.userData.an=['drift',-14];g.userData.nr=1;return g},
+s=>lamp(0x00e5ff),s=>lamp(0xff3df0),tree,
+s=>{const g=G3(at(box(1.2,10,1.2,0x444a7a),-11,5,0),at(box(1.2,10,1.2,0x444a7a),11,5,0),at(box(24,1.2,3,0x6a70aa,0,0x1a1a4a),0,10.2,0),at(box(24,.2,.3,0x00e5ff,0,0x00e5ff),0,9.5,1.4));g.userData.cx=0;g.userData.nr=1;return g}],
+[()=>{const g=G3(cyl(.5,R(3,5),0x2f9e44),at(cyl(.25,1.4,0x2f9e44),.8,2,0),at(cyl(.25,1.2,0x2f9e44),-.8,2.6,0));g.userData.an=['sway',1.2];return g},
+()=>{const g=G3(cyl(.4,R(2,3),0x2f9e44),at(cyl(.2,1,0x2f9e44),.5,1.3,0));g.userData.an=['sway',1.5];return g},
+s=>G3(box(5,4,5,0x9c6b3c,2),at(box(5.8,.6,5.8,0x6b3f1a),0,4.3,0),at(box(.1,1,1,0xffdd88,0,0xffcc66),-s*2.55,2.5,1)),
+s=>{const x=at(txt('SALOON','#ffd23f'),-s*3.7,4.2,0);x.rotation.y=-s*1.57;x.scale.setScalar(.6);const g=G3(box(7,5,6,0xb5733a,2.5),at(box(7.6,.7,6.6,0x6b3f1a),0,5.3,0),x);g.userData.nr=1;return g},
+s=>G3(cyl(1.6,2.4,0x8b5a2b,6.5),at(box(.3,5,.3,0x5a3a1a),-1.1,2.5,-1.1),at(box(.3,5,.3,0x5a3a1a),1.1,2.5,1.1),at(box(.3,5,.3,0x5a3a1a),1.1,2.5,-1.1),at(box(.3,5,.3,0x5a3a1a),-1.1,2.5,1.1),sph(0,0x6b3f1a,8.3,0,new T.ConeGeometry(1.8,1.2,12))),
+s=>{const r=new T.Group();r.position.set(0,7,.5);for(let i=0;i<4;i++){const p=new T.Group();p.rotation.z=i*1.5708;p.add(at(box(.35,2.4,.06,0xeeeeee),0,1.3,0));r.add(p)}const g=G3(box(.6,7,.6,0x777777,3.5),r);g.userData.an=['spinz',1.5,r];return g},
+()=>G3(cyl(.5,1,0x6b3f1a,.5),at(cyl(.5,1,0x8b5a2b),1,.5,.4),at(cyl(.5,1,0x6b3f1a),.4,1.5,0)),
+()=>{const g=G3(at(box(.3,1.4,.3,0x8b5a2b),-2,.7,0),at(box(.3,1.4,.3,0x8b5a2b),0,.7,0),at(box(.3,1.4,.3,0x8b5a2b),2,.7,0),at(box(4.4,.2,.1,0x8b5a2b),0,1.1,0));return g},
+s=>{const g=sign('BAHAYA!','#ffd23f',s);g.add(sph(.3,0xeeeeee,.4));return g},
+()=>rock(0xa0522d),()=>rock(0xc07a3a),()=>{const m=sph(8,0xe0b070,0);m.scale.set(2.5,.35,1.5);return far(G3(m))},
+()=>{const h=R(10,18);return far(G3(box(10,h,10,0xb5502a,h/2)))},
+()=>{const g=G3(sph(.5,0xc8a060,.5,0,new T.IcosahedronGeometry(.5,0)));g.userData.an=['spin',3];return g},
+()=>G3(cyl(.2,3,0x5a3a1a),at(cyl(.12,1.5,0x5a3a1a),.6,3,0))],
+[()=>{const h=R(7,11);return far(G3(at(sph(0,0xe0b860,h/2,0,new T.ConeGeometry(R(6,10),h,4)),0,h/2,0)))},
+s=>G3(box(3,1.6,6,0xd9b26a,.8),at(box(1.6,1.6,1.6,0xe0bb78),0,2.3,-2.2),at(box(2.2,.4,1.8,0x2a3b7a),0,3.2,-2.2)),
+()=>{const o=at(box(1.6,.2,.2,0xffd23f,0,0xaa8800),0,5.3,0),g=G3(cyl(.9,6,0xc8a860),at(box(2,.4,2,0xa88840),0,6.1,0),o);g.userData.an=['spin',2.5,o];return g},
+()=>{const h=R(8,14);return G3(box(1,h,1,0xc8a860,h/2),at(sph(0,0xffd23f,h+.4,0xaa8800,new T.ConeGeometry(.7,.9,4)),0,h+.4,0))},
+()=>G3(at(box(.8,5,.8,0xb89850),-2.5,2.5,-2.5),at(box(.8,5,.8,0xb89850),2.5,2.5,-2.5),at(box(.8,5,.8,0xb89850),-2.5,2.5,2.5),at(box(.8,5,.8,0xb89850),2.5,2.5,2.5),at(box(6.4,.8,6.4,0xa88840),0,5.4,0)),
+()=>{const f=sph(.4,0xff9a00,2.8,0xff7a00),g=G3(box(.3,2.5,.3,0x5a3a1a,1.25),f);g.userData.an=['flick',1,f];return g},
+()=>G3(cyl(.5,1.2,0x2a3b7a,.6),at(cyl(.25,.5,0x2a3b7a),0,1.4,0)),
+()=>G3(box(1.2,.7,.8,0x6b3f1a,.35),at(box(1.25,.2,.85,0xffd23f,0,0xaa8800),0,.8,0)),
+()=>G3(at(box(2,1.5,2,0xb89850),0,.75,0),at(box(1.4,1,1.4,0xa88840),1.5,.5,1.2)),palm,palm,
+()=>{const m=sph(8,0xe6c07a,0);m.scale.set(2.5,.3,1.5);return far(G3(m))},
+()=>{const m=sph(.6,0x1a6a9a,.6,0x0a3a5a);m.scale.set(1,.6,1.4);return G3(m,at(box(1,1.2,1,0xc8a860),0,.6,0))},
+()=>{const w=new T.Group();w.position.y=2.4;w.add(new T.Mesh(new T.TorusGeometry(1.3,.12,6,20),M(0xc8a860)));for(let i=0;i<3;i++){const b=box(2.6,.12,.12,0xc8a860,0);b.rotation.z=i*1.05;w.add(b)}const g=G3(w);g.userData.an=['spinz',1,w];return g}],
+[s=>{const r=R(2,5),p=sph(r,rc(),R(3,12),0x220044);if(Math.random()<.4){const t=new T.Mesh(new T.TorusGeometry(r*1.6,.25,6,24),M(0xffffff,0x444444));t.rotation.x=1.3;p.add(t)}const g=G3(p);g.userData.an=['bob',.6,p];return g},
+()=>far(G3(at(sph(R(12,22),rc(),R(10,30),0x330066),0,R(10,30),0))),
+()=>{const g=G3();for(let i=0;i<5;i++)g.add(at(sph(0,0x7a6aa8,0,0x221144,new T.IcosahedronGeometry(R(.4,1.3),0)),R(-2,2),R(3,8),R(-2,2)));g.userData.an=['spin',.6];return g},
+()=>{const g=G3(at(box(1,1,1,0xcccccc,0,0x222233),0,7,0),at(box(3.2,.1,1,0x2a5aff,0,0x1133aa),0,7,0));g.userData.an=['spin',1];return g},
+()=>{const t=new T.Mesh(new T.TorusGeometry(3,.5,8,24),M(0xaaaacc,0x222244));t.position.y=9;const g=G3(t,at(box(1.5,1.5,1.5,0x8888aa),0,9,0));g.userData.an=['spin',.5,t];return g},
+()=>{const g=new T.Group();for(let i=0;i<3;i++)g.add(at(sph(0,[0x00e5ff,0xff4fd8,0xa06aff][i],1.5,0x226688,new T.OctahedronGeometry(R(.8,1.8),0)),R(-1,1),R(1,3),i));g.userData.an=['pulse',2];return g},
+()=>{const t=new T.Mesh(new T.TorusGeometry(2.5,.35,8,28),M(0x66ffff,0x22aacc));t.position.y=4;t.rotation.x=0;const g=G3(t);g.userData.an=['pulse',2.2,t];return g},
+()=>{const g=G3(cyl(3,.6,0x4a3a8a,0),at(cyl(.15,2.5,0xff4fd8,0,0xff4fd8),0,1.5,0));g.position.y=R(1,6);g.userData.an=['bob',1.2];return g},
+robot,()=>{const m=sph(0,0x9a7a5a,R(5,12),0,new T.IcosahedronGeometry(R(.8,1.6),0));const g=G3(m);g.userData.an=['drift',-30];g.userData.nr=1;return g},
+()=>{const m=sph(1,0xff4fd8,2,0x771166);const g=G3(m);g.userData.an=['pulse',3,m];return g}]],
+OB=[
+[[()=>{const g=G3(box(2.2,.45,.4,0x2a2f7a,.65),at(box(.3,.9,.3,0x999999),-.95,.45,0),at(box(.3,.9,.3,0x999999),.95,.45,0));for(let i=0;i<4;i++)g.add(at(box(.3,.45,.42,i%2?0xffd23f:0x111111),-.8+i*.53,.65,0));return[g,.5]},()=>[G3(at(box(1,1,1,0xc8872a),-.55,.5,0),at(box(1,1,1,0xd9983a),.55,.5,0),at(box(1,.8,1,0xc8872a),0,1.4,0)),.6]],
+[()=>[G3(at(box(.4,3,.4,0x999999),-1.2,1.5,0),at(box(.4,3,.4,0x999999),1.2,1.5,0),at(box(3,.6,.5,0xff3df0,0,0xaa1188),0,2.3,0),at(box(2,.2,.3,0x00e5ff,0,0x00e5ff),0,1.95,0)),.5]],
+[()=>[G3(at(box(2,2.4,7,0x3b6cff),0,1.5,0),at(box(2.05,.9,7.05,0xaaddff,0,0x335577),0,2.1,0),at(box(1.8,1,.5,0x1a3a9a),0,1.3,-3.6),at(box(.5,.4,.1,0xffffcc,0,0xffffaa),0,1.2,-3.9)),3.6],()=>{const g=G3(at(box(2,2.4,7,0xe53935),0,1.5,0),at(box(2.05,.9,7.05,0xffeeaa,0,0x886600),0,2.1,0));g.userData.v=7;return[g,3.6]},()=>[G3(at(box(2,2.6,4,0x6a8a2a),0,1.4,0),at(box(2.05,.15,4.05,0x333333),0,1,0)),2.1]]],
+[[()=>{const m=cyl(.5,2.2,0x8b5a2b);m.rotation.z=1.57;m.position.y=.5;return[m,.6]},()=>[G3(at(box(.3,1.2,.3,0x8b5a2b),-.9,.6,0),at(box(.3,1.2,.3,0x8b5a2b),.9,.6,0),at(box(2.2,.2,.2,0x8b5a2b),0,.9,0),at(box(2.2,.2,.2,0x8b5a2b),0,.5,0)),.4]],
+[()=>[G3(at(box(.4,3.2,.4,0x8b5a2b),-1.3,1.6,0),at(box(.4,3.2,.4,0x8b5a2b),1.3,1.6,0),at(box(3.2,.7,.5,0x8b5a2b),0,2.4,0),at(box(1.2,.5,.1,0xffd23f),0,1.9,0)),.5]],
+[()=>{const g=G3(at(box(2,1,3.2,0x9c6b3c),0,1.3,0),at(box(1.8,1.2,3,0xeee0b0),0,2.3,0));[-1,1].forEach(x=>[-1,1].forEach(z=>{const w=cyl(.55,.2,0x4a2a10);w.rotation.z=1.57;w.position.set(x*1.05,.55,z);g.add(w)}));return[g,1.7]},()=>[G3(cyl(.7,3,0x2f9e44),at(cyl(.3,1.2,0x2f9e44),.9,1.8,0)),.8],()=>[sph(0,0x8a7a6a,1.4,0,new T.DodecahedronGeometry(1.4)),1.4]]],
+[[()=>[G3(at(box(2,.9,.8,0xcdb27a),0,.45,0),at(box(2.05,.15,.85,0xffd23f,0,0xaa8800),0,.7,0)),.8],()=>[G3(cyl(.5,.9,0xc8a860),sph(.4,0xc8a860,1.2)),.6]],
+[()=>{const g=G3(at(box(2.6,.7,.6,0x2a3b7a),0,2.2,0),at(box(.4,.9,.9,0xffd23f,0,0xaa8800),-1.3,2.2,0),at(box(.4,.9,.9,0xffd23f,0,0xaa8800),1.3,2.2,0));g.userData.sp=[0,2.5];return[g,.7]}],
+[()=>{const m=sph(1.4,0x8a7355,1.4);m.userData.sp=[-4,0];m.userData.v=5;return[m,1.4]},()=>[G3(at(box(2,3,1.6,0xb89850),0,1.5,0),at(box(2.05,.3,1.65,0xffd23f,0,0xaa8800),0,2.6,0)),1],()=>{const m=sph(1.5,0x8a7355,1.5,0,new T.DodecahedronGeometry(1.5));m.userData.v=8;m.userData.sp=[-5,0];return[m,1.5]}]],
+[[()=>[G3(at(sph(0,0x66ffff,.7,0x22aacc,new T.OctahedronGeometry(.6,0)),-.7,.7,0),at(sph(0,0xff4fd8,.9,0x881166,new T.OctahedronGeometry(.8,0)),.2,.9,0),at(sph(0,0x66ffff,.6,0x22aacc,new T.OctahedronGeometry(.5,0)),.9,.6,0)),.7],()=>[box(2.2,.7,.3,0xff4fd8,null,0xaa1188),.4]],
+[()=>{const g=G3(at(box(2.8,.6,.5,0x00e5ff,0,0x00aacc),0,2.2,0),at(box(.3,2.2,.3,0x888899),-1.3,1.1,0),at(box(.3,2.2,.3,0x888899),1.3,1.1,0));return[g,.5]}],
+[()=>{const m=sph(0,0x7a6aa8,1.5,0,new T.IcosahedronGeometry(1.5,0));m.userData.sp=[1.2,1.2];return[m,1.5]},()=>[G3(at(box(2,2.4,2,0x6a6aaa),0,1.3,0),at(box(2.05,.2,2.05,0xff4fd8,0,0xaa1188),0,1.5,0)),1.1],()=>{const m=sph(0,0x9a7a5a,1.5,0,new T.IcosahedronGeometry(1.3,0));m.userData.v=9;m.userData.sp=[3,2];return[m,1.3]}]]];
+function prop(wi,z){const s=Math.random()<.5?-1:1,L=PL[wi];let m;try{m=L[RI(0,L.length-1)](s)}catch(e){err(e);return}const u=m.userData;m.position.x=u.cx!=null?u.cx:s*(u.far?R(32,60):R(8.5,17));m.position.z=z;if(!u.nr)m.rotation.y=R(0,6.28);m.scale.setScalar(R(.85,1.3)*(u.far?2:1));wg.add(m);G.E.push({m,z});if(u.an){const t=u.an[2]||m;G.AN.push({m:t,k:u.an[0],s:u.an[1],z,b:t.position.y})}}
+function addO(wi,t,l,z){const a=OB[wi][t];let m,d;try{[m,d]=a[RI(0,a.length-1)]()}catch(e){err(e);m=box(2,.9,.6,0x888888);d=.6}m.position.x=LX[l];m.position.z=z;wg.add(m);G.O.push({m,t,z,d,v:m.userData.v||0,sp:m.userData.sp,pu:wi==3})}
+const PG=new T.BoxGeometry(.18,.18,.18);
+const dsp=o=>o.traverse(n=>{if(n.geometry&&n.geometry!==CG&&n.geometry!==PG)n.geometry.dispose();const t=n.material;if(t&&t!==CM){if(t.map)t.map.dispose();t.dispose()}});
+const err=e=>{console.error(e);try{toast('Err: '+(e.message||e),3000)}catch(x){}};
+function burst(x,y,z,c,n){const mt=new T.MeshBasicMaterial({color:c});for(let i=0;i<n;i++){const m=new T.Mesh(PG,mt);m.position.set(x,y,z);wg.add(m);G.PT.push({m,l:R(.3,.6),vx:R(-3,3),vy:R(1,5),vz:R(-3,3)})}}
+
+function addC(x,y,z){const m=new T.Mesh(CG,CM);m.position.set(x,y,z);wg.add(m);G.C.push({m,x,y,z})}
+const CG=new T.CylinderGeometry(.6,.6,.14,16).rotateX(Math.PI/2),CM=new T.MeshLambertMaterial({color:0xffd23f,emissive:0xffaa00}),LX=[-2.2,0,2.2];
+const PN=['🧲 Magnet','🚀 Jetpack','👟 Sneakers','✖2 Koin','🛡 Perisai'],PC=[0xff3b3b,0xffa000,0x2ecc71,0xffd23f,0x40c4ff];
+function row(z){const g=G;g.safe=Math.max(0,Math.min(2,g.safe+RI(-1,1)));const s=g.safe;
+for(let l=0;l<3;l++)if(l!=s&&Math.random()<.5+g.q*.02){const r=Math.random();{const t=r<.35?0:r<.6?1:2;addO(g.wi,t,l,z);if(t==0)addC(LX[l],2.4,z)}}
+const p=RI(0,3);for(let i=0;i<6;i++){const zz=z-4-i*2.2;if(p==0)addC(LX[s],1,zz);else if(p==1)addC(LX[s],1+Math.sin(i/5*Math.PI)*2.2,zz);else if(p==2)addC(LX[(s+(i%2))%3],1,zz);else addC(LX[i%3],1,zz)}
+if(Math.random()<.12){const k=RI(0,4),m=sph(.6,PC[k],1.3,PC[k],new T.OctahedronGeometry(.7));m.position.x=LX[s];m.position.z=z-18;wg.add(m);G.U.push({m,k,z:z-18})}}
+/* ===== GAME ===== */
+function begin(wi){au();if(G)G.on=false;build(wi);setChar(S.ch);P.rotation.y=0;P.position.set(0,0,0);const qs=GQ[wi].map(f=>f());
+G={wi,on:true,mode:'run',qs,q:0,log:[],E:[],O:[],C:[],U:[],AN:[],PT:[],lane:1,y:0,vy:0,sl:0,lives:3,inv:0,slow:0,sp:15,coins:0,bonus:0,pw:[0,0,0,0,0],safe:1,nextRow:-40,propZ:-20,slpZ:-3,gt:R(3,6),gateZ:null,spawn:true,sc:0,hud:0,sk:0,gap:4.5,fin:0,shake:0,wt:0,ans:false};
+G.bl=at(new T.Mesh(new T.CircleGeometry(.8,16),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.35})),0,.05,0);G.bl.rotation.x=-Math.PI/2;wg.add(G.bl);
+G.SL=[];for(let i=0;i<16;i++){const m=new T.Mesh(new T.BoxGeometry(.05,.05,5),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.3}));m.position.set((Math.random()<.5?-1:1)*R(4,10),R(.5,6),-R(0,90));wg.add(m);G.SL.push(m)}
+{const n=90,pa=new Float32Array(n*3);for(let i=0;i<n*3;i+=3){pa[i]=R(-14,14);pa[i+1]=R(0,9);pa[i+2]=R(-60,20)}const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(pa,3));G.AM=new T.Points(ge,new T.PointsMaterial({color:[0x00e5ff,0xe8c080,0xffe9a0,0xffffff][wi],size:.25}));G.AM.frustumCulled=false;wg.add(G.AM)}
+go('');$('#hud').classList.add('on')}
+function hit(){const g=G;if(g.inv>0||g.pw[1]>0)return;g.inv=1.6;if(g.pw[4]>0){g.pw[4]=0;FX.pw();return}FX.hit();burst(P.position.x,1.2,P.position.z,0xff4040,14);g.lives--;g.shake=.4;g.slow=1.5;g.gap=4.5;if(g.lives<=0){g.mode='over';$('#hud').classList.remove('on');go('sOver')}}
+function pause(){if(!G||!G.on)return;if(G.mode=='pause'){G.mode=G.pm;go('')}else if(G.mode=='run'||G.mode=='final'){G.pm=G.mode;G.mode='pause';go('sPause')}}
+function quit(){G.on=false;$('#hud').classList.remove('on');mapScr()}
+$('#pz').onclick=pause;
+function act(a){if(!G||!G.on||(G.mode!='run'&&G.mode!='final'))return;const g=G;
+if(a=='L'&&g.lane>0)g.lane--;if(a=='R'&&g.lane<2)g.lane++;
+if(a=='U'&&g.y<=.01&&g.pw[1]<=0){g.vy=g.pw[2]>0?16:11.5;g.sl=0;FX.jump();burst(P.position.x,.1,P.position.z,0xddddcc,5)}
+if(a=='D'){if(g.y>.01)g.vy=-18;else g.sl=.7}}
+addEventListener('keydown',e=>{au();const k=e.key;
+if(G&&G.mode=='gate'&&!G.ans){const i='abcde'.indexOf(k.toLowerCase());const j='12345'.indexOf(k);const n=i>=0?i:j;if(n>=0)answer(n);return}
+if(G&&G.mode=='gate'&&G.ans&&(k=='Enter'||k==' ')){nextQ();return}
+if(e.repeat&&['ArrowLeft','ArrowRight','a','A','d','D'].includes(k))return;
+if(k=='ArrowLeft'||k=='a'||k=='A')act('L');else if(k=='ArrowRight'||k=='d'||k=='D')act('R');else if(k=='ArrowUp'||k==' '||k=='w'||k=='W')act('U');else if(k=='ArrowDown'||k=='s'||k=='S')act('D');else if(k=='p'||k=='P'||k=='Escape')pause();
+if(['ArrowUp','ArrowDown',' '].includes(k))e.preventDefault()});
+let sx0=null,sy0=null,sid=null,sf=false;
+addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,input,.card'))return;sx0=e.clientX;sy0=e.clientY;sid=e.pointerId;sf=false});
+addEventListener('pointermove',e=>{if(sx0==null||sf||e.pointerId!==sid)return;const dx=e.clientX-sx0,dy=e.clientY-sy0,th=Math.max(22,Math.min(innerWidth,innerHeight)*.05);if(Math.max(Math.abs(dx),Math.abs(dy))<th)return;act(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy<0?'U':'D'));sf=true});
+addEventListener('pointerup',()=>{sx0=null});addEventListener('pointercancel',()=>{sx0=null});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.on&&(G.mode=='run'||G.mode=='final'))pause()});
+function openGate(){const g=G;g.mode='gate';g.ans=false;$('#hud').classList.remove('on');const Q=g.qs[g.q];
+$('#qc').innerHTML=`<small>MATH GATE · ${WD[g.wi].n} · Stage ${g.q<5?1:2}/2 · Soal ${g.q+1}/10</small><p style="font-size:16px;font-weight:700;margin:6px 0">${Q.t}</p>`+'<div class="og">'+Q.o.map((o,i)=>`<button class="o" id="o${i}" onclick="answer(${i})"><b>${'ABCDE'[i]}.</b> ${o}</button>`).join('')+'</div><div id="fb"></div>';go('sQ')}
+function answer(i){const g=G;if(g.ans)return;g.ans=true;const Q=g.qs[g.q],ok=i==Q.a;g.log.push({t:Q.t,p:Q.o[i],c:Q.o[Q.a],ok,e:Q.e});
+if(ok){g.bonus+=100;FX.ok()}else{g.bonus=Math.max(-9999,g.bonus-30);FX.no()}
+document.querySelectorAll('.o').forEach((b,j)=>{b.disabled=true;if(j==Q.a)b.classList.add('ok');else if(j==i)b.classList.add('no')});
+$('#fb').innerHTML=`<p><b>${ok?'✅ Benar! +100':'❌ Salah! −30'}</b><br><small>${Q.e}</small></p><button class="b" onclick="nextQ()">Lanjut ▶</button>`}
+function nextQ(){const g=G;if(g.mode!='gate')return;g.q++;g.gateZ=null;if(g.gM){wg.remove(g.gM);g.gM=null}go('');$('#hud').classList.add('on');g.mode='run';g.inv=2;
+if(g.q==5)toast('Stage 2/2 🚀',2200);
+if(g.q>=10){g.mode='final';g.finZ=P.position.z-g.sp*9-30;g.spawn=true;g.nextRow=P.position.z-40;const f=new T.Group();f.add(box(.8,6,.8,0xffffff,null,0,-6),box(.8,6,.8,0xffffff,null,0,6),box(13,1.2,.8,0xffd23f,6.5,0xaa7700));const t=txt('FINISH','#fff');t.position.y=6.5;t.position.z=.5;f.add(t);f.position.z=g.finZ;wg.add(f);g.fM=f;toast('Menuju FINISH! 🏁',2500)}
+else{g.gt=Math.random()<.2?R(8,12):R(4,8);g.spawn=true;g.nextRow=P.position.z-35}}
+function upd(dt){const g=G,pz0=P.position.z;
+if(g.mode=='pause'||g.mode=='over'||g.mode=='gate'){cams(dt);return}
+if(g.mode=='win'){g.wt+=dt;anim(dt,3);cams(dt);chs.position.z+=dt*8;if(g.wt>3.2&&!g.res){g.res=1;result()}return}
+g.tm=(g.tm||0)+dt;g.inv-=dt;g.slow-=dt;g.shake-=dt;g.gap+=(16-g.gap)*dt*.25;
+const sp=(g.sp=15+Math.min(9,-pz0/450))*(g.slow>0?.6:1);P.position.z-=sp*dt;const pz=P.position.z,px=P.position.x;
+P.position.x+=(LX[g.lane]-px)*Math.min(1,dt*12);
+if(g.pw[1]>0){g.y+=(3.6-g.y)*Math.min(1,dt*6);g.vy=0}else{g.vy-=32*dt;g.y+=g.vy*dt;if(g.y<=0){g.y=0;g.vy=0}}
+g.sl-=dt;g.pw=g.pw.map(v=>Math.max(0,v-dt));
+if(g.mode=='run'){g.gt-=dt;if(g.gt<=0&&!g.gateZ&&g.q<10){g.spawn=false;g.gateZ=g.nextRow-8;const a=new T.Group();a.add(box(.7,6,.7,0x7c5cff,null,0x3a2a9a,-6),box(.7,6,.7,0x7c5cff,null,0x3a2a9a,6),box(13,1,.8,0x7c5cff,6.5,0x3a2a9a));const t=txt('MATH GATE ?','#ffd23f');t.position.set(0,6.5,.5);a.add(t);a.position.z=g.gateZ;wg.add(a);g.gM=a}
+if(g.gateZ&&pz<=g.gateZ+1.5){try{openGate()}catch(e){err(e);g.mode='gate';g.ans=true;go('sQ');$('#qc').innerHTML='<button class=b onclick="nextQ()">Lanjut ▶</button>'}}}
+if(g.mode=='final'&&pz<=g.finZ){g.mode='win';g.wt=0;FX.win();confetti(120);[0,1].forEach(()=>0);P.position.x=0}
+while(g.spawn&&g.nextRow>pz-95&&(g.mode!='final'||g.nextRow>g.finZ+40)){row(g.nextRow);g.nextRow-=R(17,24)}
+while(g.propZ>pz-120){prop(g.wi,g.propZ);if(Math.random()<.5)prop(g.wi,g.propZ-R(0,3));g.propZ-=R(4.5,7)}
+while(g.slpZ>pz-120){const m=box(7.4,.08,.5,new T.Color(WD[g.wi].ln).multiplyScalar(.45).getHex(),.04);m.position.z=g.slpZ;wg.add(m);g.E.push({m,z:g.slpZ});g.slpZ-=3}
+for(const o of g.O){o.z+=o.v*dt;o.m.position.z=o.z;if(o.pu)o.m.scale.setScalar(1+.15*Math.sin(tm*4+o.z));if(o.sp){o.m.rotation.y+=o.sp[1]*dt;o.m.rotation.x+=o.sp[0]*dt}
+if(!o.hit&&Math.abs(o.z-pz)<o.d+.4&&Math.abs(o.m.position.x-P.position.x)<1.1){const y=g.y,sl=g.sl>0;if((o.t==0&&y<.85)||(o.t==1&&!sl)||(o.t==2&&y<3.1)){o.hit=1;hit()}}}
+const mg=g.pw[0]>0,rg=mg?6:1.1;
+for(const c of g.C){if(c.got){c.got-=dt;c.m.scale.multiplyScalar(1+dt*6);if(c.got<=0){wg.remove(c.m);c.dead=1}continue}
+c.m.rotation.y+=dt*4;if(Math.abs(c.z-pz)<(mg?6:1)&&Math.abs(c.m.position.x-P.position.x)<rg&&(g.pw[1]>0||mg||Math.abs(c.y-(g.y+1))<1.5)){c.got=.2;const v=g.pw[3]>0?2:1;g.coins+=v;g.bonus+=10*v;S.coins+=v;FX.coin();burst(c.m.position.x,c.y,c.z,0xfff2a0,6)}}
+for(const u of g.U){u.m.rotation.y+=dt*3;if(!u.dead&&Math.abs(u.z-pz)<1.2&&Math.abs(u.m.position.x-P.position.x)<1.4){u.dead=1;wg.remove(u.m);burst(P.position.x,1.5,P.position.z,PC[u.k],12);g.pw[u.k]=u.k==4?15:u.k==1?5:10;g.bonus+=20;FX.pw();toast(PN[u.k],1000)}}
+g.C=g.C.filter(c=>!c.dead&&c.z<pz+15);g.U=g.U.filter(u=>!u.dead&&u.z<pz+15);
+g.O=g.O.filter(o=>{if(o.z>pz+15){wg.remove(o.m);dsp(o.m);return false}return true});g.E=g.E.filter(e=>{if(e.z>pz+20){wg.remove(e.m);dsp(e.m);return false}return true});
+g.sk-=dt;if(g.y<=0&&g.sk<=0){g.sk=.28;FX.step()}
+gnd.position.z=pz-150;sky.position.z=pz;
+chs.position.set(P.position.x*.8,(g.wi==3?1:0)+Math.abs(Math.sin(tm*8))*.2,pz+g.gap);chs.visible=g.gap<7.5;if(chs.userData.sp)chs.userData.sp.rotation.y+=dt*8;
+try{for(const a of g.AN){const m=a.m,k=a.k,s=a.s;if(k=='spin')m.rotation.y+=s*dt;else if(k=='spinz')m.rotation.z+=s*dt;else if(k=='sway')m.rotation.z=Math.sin(tm*s+a.z)*.08;else if(k=='pulse')m.scale.setScalar(1+.3*Math.sin(tm*s+a.z));else if(k=='bob')m.position.y=a.b+Math.sin(tm*s+a.z)*.6;else if(k=='drift')m.position.z+=s*dt;else if(k=='flick'&&m.material)m.material.emissiveIntensity=.5+Math.random()*.9}
+g.AN=g.AN.filter(a=>a.z<pz+25);
+for(const m of g.SL){m.position.z+=(sp+30)*dt;if(m.position.z>pz+8)m.position.z=pz-R(70,100)}
+{const pa=g.AM.geometry.attributes.position.array;for(let i=0;i<pa.length;i+=3){pa[i+1]-=dt*.6;pa[i]+=Math.sin(tm+i)*dt*.8;pa[i+2]+=dt*4;if(pa[i+1]<0)pa[i+1]=9;if(pa[i+2]>20)pa[i+2]=-60}g.AM.geometry.attributes.position.needsUpdate=true;g.AM.position.z=pz}
+for(const p of g.PT){p.l-=dt;p.vy-=12*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;p.m.scale.setScalar(Math.max(.01,p.l*3));if(p.l<=0){wg.remove(p.m);p.d=1}}g.PT=g.PT.filter(p=>!p.d);
+g.bl.position.set(P.position.x,.06,pz);g.bl.scale.setScalar(Math.max(.3,1-g.y*.2));}catch(e){err(e)}
+anim(dt,1);cams(dt);hudU(pz)}
+function anim(dt,m){const p=P.userData,g=G;P.position.y=g.y;P.rotation.x=0;P.scale.set(1,1,1);
+p.fl.visible=g.pw[1]>0;p.sh.visible=g.pw[4]>0;p.sh.rotation.y+=dt;
+if(m==1){const a=Math.sin(tm*13)*.9,air=g.y>.05;p.L.rotation.x=air?-.6:a;p.R.rotation.x=air?.6:-a;p.AL.rotation.x=air?-2:-a;p.AR.rotation.x=air?-2:a;
+if(g.sl>0){P.rotation.x=-1.1;P.position.y=.5}if(g.inv>0)P.visible=Math.floor(tm*20)%2==0;else P.visible=true}
+else if(m==3){P.visible=true;p.AL.rotation.x=p.AR.rotation.x=-3;p.L.rotation.x=p.R.rotation.x=0;P.position.y=Math.abs(Math.sin(tm*6))*.8;P.rotation.y+=dt*3}}
+function cams(dt){const g=G,px=P.position.x,pz=P.position.z;let sx=g.shake>0?R(-.2,.2):0;
+if(g.mode=='win'){cam.position.set(Math.sin(g.wt)*6,3.5,pz-8);cam.lookAt(0,2,pz);return}
+cam.position.lerp(new T.Vector3(px*.55+sx,5.2+g.y*.3,pz+9.5),Math.min(1,dt*9));cam.lookAt(px*.7,1.5,pz-14)}
+function hudU(pz){const g=G;g.hud-=1/60;if(g.hud>0)return;g.hud=.1;const d=Math.floor(-pz),sc_=Math.floor(d/10)+g.bonus;g.sc=Math.max(0,sc_);
+$('#h1').innerHTML=`${esc(S.name)} · ${esc(klS())}<br>${WD[g.wi].n}<br>Stage ${g.q<5?1:2}/2 · Soal ${Math.min(g.q+1,10)}/10<br>${'❤️'.repeat(g.lives)}`;
+$('#h2').innerHTML=`Skor ${g.sc}<br>🪙 ${g.coins}<br>${d} m<br>Best ${Math.max(S.best[g.wi],g.sc)}`;
+$('#pw').innerHTML=g.pw.map((v,i)=>v>0?`${PN[i]} ${v.toFixed(0)}s<br>`:'').join('');
+$('#pb i').style.width=(g.mode=='final'?90+10*Math.min(1,(1-(pz-g.finZ)/(g.sp*9))):g.q*9)+'%'}
+function result(){const g=G;$('#hud').classList.remove('on');const c=g.log.filter(l=>l.ok).length,w=10-c,acc=c*10,stars=acc>=80?3:acc>=60?2:1,d=Math.floor(-P.position.z),fin=Math.floor(d/10)+g.bonus+200;g.fs=Math.max(0,fin);g.stars=stars;g.d=d;g.c=c;
+S.done[g.wi]=1;S.best[g.wi]=Math.max(S.best[g.wi],g.fs);S.st[g.wi]={c,w,coins:g.coins,score:g.fs,dist:d,stars};lbUp(g.wi,g.fs);save();
+const all=S.done.every(x=>x);
+$('#rc').innerHTML=`<h2>${WD[g.wi].n} Selesai! 🎉</h2><div style="font-size:30px">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>Pemain: <b>${esc(S.name)}</b> (Kelas ${esc(klS())}) · Karakter: ${CH[S.ch][0]}<br>Soal 10 · Benar ${c} · Salah ${w} · Akurasi ${acc}%<br>🪙 ${g.coins} · Skor <b>${g.fs}</b> (+200 bonus dunia) · ${d} m</p>
+<button class="b" onclick="review()">Review Soal</button><button class="b g" onclick="lb(0,'sRes')">🏆 Peringkat</button><button class="b g" onclick="begin(${g.wi})">Main Lagi</button>${g.wi<3?`<button class="b" onclick="intro(${g.wi+1})">Dunia Berikutnya ▶</button>`:''}${all?'<button class="b" onclick="champ()">🏆 Penutup</button>':''}<button class="b g" onclick="mapScr()">Peta</button><button class="b g" onclick="go('sMenu')">Menu</button>`;go('sRes');confetti(60)}
+function review(){$('#rv').innerHTML='<h2>Review Soal</h2>'+G.log.map((l,i)=>`<div class="rv"><b>${i+1}. ${l.t}</b><br>Jawabanmu: ${l.p} ${l.ok?'✅':'❌'}<br>Jawaban benar: <b>${l.c}</b><br><small>${l.e}</small></div>`).join('')+'<button class="b" onclick="go(\'sRes\')">Kembali</button>';go('sRev')}
+function champ(){let c=0,w=0,co=0,sc2=0,d=0,s=0;S.st.forEach(x=>{if(x){c+=x.c;w+=x.w;co+=x.coins;sc2+=x.score;d+=x.dist;s+=x.stars}});
+$('#rc').innerHTML=`<h2 style="color:#ffd23f">CONGRATULATIONS, YOU ARE A MATH RUSH CHAMPION!</h2><p>${esc(S.name)} (Kelas ${esc(klS())}) bersama ${CH[S.ch][0]}<br>${WD.map(w=>'✅ '+w.n).join('<br>')}<br>Total 40 soal · Benar ${c} · Salah ${w} · Akurasi ${Math.round(c/40*100)}%<br>🪙 ${co} · Skor ${sc2} · ${d} m · ⭐ ${s}/12</p><button class="b" onclick="go('sMenu')">Menu</button>`;go('sRes');confetti(150)}
+/* ===== MATERI & PERINGKAT ===== */
+const TN=['Translasi','Refleksi','Rotasi','Dilatasi'];
+function pl(sh){let o='<svg viewBox="0 0 220 220" style="width:100%;max-width:240px;display:block;margin:6px auto"><rect width="220" height="220" rx="12" fill="#0b0f33"/>';
+for(let i=-5;i<=5;i++){const p=110+i*20;o+=`<path d="M${p} 10V210M10 ${p}H210" stroke="${i?'#ffffff22':'#ffffff99'}" stroke-width="${i?1:1.6}"/>`}
+sh.forEach(q=>{o+=`<polygon points="${q.p.map(([x,y])=>`${110+x*20},${110-y*20}`).join(' ')}" fill="${q.c}55" stroke="${q.c}" stroke-width="2"/>`;q.p.forEach(([x,y],i)=>{o+=`<circle cx="${110+x*20}" cy="${110-y*20}" r="2.8" fill="${q.c}"/><text x="${110+x*20+5}" y="${110-y*20-5}" font-size="11" font-weight="700" fill="#fff">${q.l[i]}</text>`})});return o+'</svg>'}
+const MT=[[
+{t:'Apa itu Translasi?',h:`<p>Translasi adalah <b>pergeseran</b> semua titik pada bangun dengan <b>jarak dan arah yang sama</b>.</p><p>🚃 Bayangkan kereta yang pindah stasiun: bentuk dan ukurannya tetap, hanya posisinya yang berubah.</p><div class="ex">Yang berubah: <b>posisi</b><br>Yang tetap: bentuk, ukuran, dan arah hadap</div>`},
+{t:'Rumus Translasi',h:`<p>Translasi ditulis dengan vektor <b>T = ⟨a, b⟩</b>.</p><div class="fm">(x, y) → (x + a, y + b)</div><p>• <b>a</b>: geser horizontal (+ ke kanan, − ke kiri)<br>• <b>b</b>: geser vertikal (+ ke atas, − ke bawah)</p>`},
+{t:'Contoh Soal',h:`<div class="ex">Titik A(−4, 1) ditranslasi T = ⟨4, −3⟩.<br>A' = (−4 + 4, 1 + (−3)) = <b>(0, −2)</b></div>`+pl([{p:[[-4,1],[-2,1],[-3,3]],c:'#00e5ff',l:['A','B','C']},{p:[[0,-2],[2,-2],[1,0]],c:'#ffd23f',l:["A'","B'","C'"]}])+`<p>Segitiga ABC bergeser ke A'B'C' tanpa berubah bentuk.</p>`},
+{t:'Dua Kali Translasi',h:`<p>Translasi berurutan = <b>jumlahkan vektornya</b>.</p><div class="fm">⟨a, b⟩ lalu ⟨c, d⟩ = ⟨a + c, b + d⟩</div><div class="ex">(1, 2) ditranslasi ⟨3, 1⟩ lalu ⟨−2, 4⟩<br>Total ⟨1, 5⟩ → <b>(2, 7)</b></div>`},
+{t:'Soal Terbalik',h:`<p>Mencari vektor atau titik asal:</p><div class="fm">T = A' − A &nbsp;|&nbsp; A = A' − T</div><div class="ex">A(2, 3) menjadi A'(5, 1)<br>T = ⟨5 − 2, 1 − 3⟩ = <b>⟨3, −2⟩</b></div><p>🎯 Siap! Di Math Gate nanti ada 10 soal translasi.</p>`}],
+[
+{t:'Apa itu Refleksi?',h:`<p>Refleksi adalah <b>pencerminan</b>. Jarak titik ke cermin sama dengan jarak bayangan ke cermin.</p><p>🪞 Bentuk dan ukuran tetap, tetapi bangun menjadi berbalik (seperti bayangan di cermin).</p><div class="ex">Cermin bisa berupa sumbu-X, sumbu-Y, titik O, atau sebuah garis.</div>`},
+{t:'Cermin yang Sering Muncul',h:`<table class="tb"><tr><th>Cermin</th><th>(x, y) menjadi</th></tr><tr><td>Sumbu-X</td><td>(x, −y)</td></tr><tr><td>Sumbu-Y</td><td>(−x, y)</td></tr><tr><td>Titik O</td><td>(−x, −y)</td></tr><tr><td>Garis y = x</td><td>(y, x)</td></tr><tr><td>Garis y = −x</td><td>(−y, −x)</td></tr></table>`},
+{t:'Cermin Garis Lain',h:`<p>Untuk garis tegak atau mendatar:</p><div class="fm">x = h → (2h − x, y)<br>y = k → (x, 2k − y)</div><div class="ex">P(1, 4) dicerminkan terhadap x = 3<br>P' = (2·3 − 1, 4) = <b>(5, 4)</b></div><p>Koordinat yang sejajar cermin tidak berubah.</p>`},
+{t:'Contoh Soal',h:`<div class="ex">Segitiga dengan titik (1, 1), (4, 1), (2, 4) dicerminkan terhadap <b>sumbu-Y</b>.<br>Hasilnya (−1, 1), (−4, 1), (−2, 4).</div>`+pl([{p:[[1,1],[4,1],[2,4]],c:'#00e5ff',l:['A','B','C']},{p:[[-1,1],[-4,1],[-2,4]],c:'#ff4fd8',l:["A'","B'","C'"]}])},
+{t:'Refleksi Berurutan',h:`<p>Kerjakan satu cermin dulu, baru cermin berikutnya.</p><div class="ex">(2, 5) → sumbu-X → (2, −5)<br>lalu garis y = x → <b>(−5, 2)</b></div><p>💡 Sumbu-X lalu sumbu-Y sama dengan refleksi terhadap titik O.<br>Dua kali cermin yang sama mengembalikan titik ke posisi awal.</p>`}],
+[
+{t:'Apa itu Rotasi?',h:`<p>Rotasi adalah <b>perputaran</b> titik terhadap sebuah pusat dengan sudut tertentu.</p><p>🔄 Arah positif adalah <b>berlawanan jarum jam</b> (CCW). Jarak titik ke pusat tidak berubah.</p><div class="ex">Bentuk dan ukuran tetap, hanya arah hadapnya yang berputar.</div>`},
+{t:'Rotasi Pusat O',h:`<table class="tb"><tr><th>Sudut (CCW)</th><th>(x, y) menjadi</th></tr><tr><td>90°</td><td>(−y, x)</td></tr><tr><td>180°</td><td>(−x, −y)</td></tr><tr><td>270°</td><td>(y, −x)</td></tr><tr><td>360°</td><td>(x, y)</td></tr></table><p>Searah jarum jam 90° sama dengan 270° berlawanan arah.</p>`},
+{t:'Pusat Bukan O',h:`<p>Triknya tiga langkah:</p><p>1. Geser pusat ke O (kurangi dengan (a, b))<br>2. Putar seperti biasa<br>3. Geser kembali (tambah (a, b))</p><div class="fm">90° CCW: (a − (y − b), b + (x − a))<br>180°: (2a − x, 2b − y)</div>`},
+{t:'Contoh Soal',h:`<div class="ex">Segitiga (1, 0), (4, 0), (1, 2) diputar 90° CCW terhadap O.<br>Rumus (x, y) → (−y, x) memberi (0, 1), (0, 4), (−2, 1).</div>`+pl([{p:[[1,0],[4,0],[1,2]],c:'#00e5ff',l:['A','B','C']},{p:[[0,1],[0,4],[-2,1]],c:'#ffa000',l:["A'","B'","C'"]}])},
+{t:'Sudut Besar & Gabungan',h:`<p>Sudut lebih dari 360°: kurangi 360° dulu (450° sama dengan 90°).</p><p>Rotasi berurutan: <b>jumlahkan sudutnya</b> (90° lalu 180° = 270°).</p><div class="ex">(3, 2) diputar 270° CCW<br>(y, −x) = <b>(2, −3)</b></div>`}],
+[
+{t:'Apa itu Dilatasi?',h:`<p>Dilatasi <b>memperbesar atau memperkecil</b> bangun dengan faktor skala <b>k</b> terhadap sebuah pusat.</p><p>🔍 Bentuk tetap sebangun, hanya ukurannya yang berubah.</p><div class="ex">Notasi [O, k] artinya dilatasi dengan pusat O dan faktor skala k.</div>`},
+{t:'Rumus Pusat O',h:`<div class="fm">[O, k]: (x, y) → (kx, ky)</div><p>• |k| &gt; 1: membesar<br>• 0 &lt; |k| &lt; 1: mengecil<br>• k negatif: bayangan berada di seberang pusat<br>• k = 1: ukuran tetap</p>`},
+{t:'Pusat Bukan O',h:`<div class="fm">x' = a + k(x − a)<br>y' = b + k(y − b)</div><div class="ex">(4, 3) didilatasi k = 2 dengan pusat (1, 1)<br>x' = 1 + 2·3 = 7, y' = 1 + 2·2 = 5<br>Hasil <b>(7, 5)</b></div>`},
+{t:'Contoh Soal',h:`<div class="ex">Segitiga (1, 1), (2, 1), (1, 2) didilatasi [O, 2].<br>Hasilnya (2, 2), (4, 2), (2, 4).</div>`+pl([{p:[[1,1],[2,1],[1,2]],c:'#00e5ff',l:['A','B','C']},{p:[[2,2],[4,2],[2,4]],c:'#7dff9f',l:["A'","B'","C'"]}])+`<p>Panjang sisi menjadi 2 kali semula.</p>`},
+{t:'Panjang, Luas, Berurutan',h:`<p>Panjang berubah |k| kali, <b>luas berubah k² kali</b>.</p><div class="ex">Persegi panjang 6 satuan² dengan k = 3 → luas 6 × 9 = <b>54</b></div><p>Dilatasi berurutan: kalikan faktornya. [O, 2] lalu [O, −1] sama dengan [O, −2].</p>`}]];
+function matPick(){$('#it').textContent='Pilih Materi';$('#ib').innerHTML='<p>Satu topik dibaca per halaman, tidak langsung semuanya.</p>'+TN.map((n,i)=>`<button class="b g" style="display:block;width:100%;text-align:left" onclick="mat(${i},0,'menu')">${['➡️','🪞','🔄','🔍'][i]} ${i+1}. ${n}<br><small>${MT[i].length} halaman${S.seen[i]?' · ✅ sudah dibaca':''}</small></button>`).join('');go('sInfo')}
+function mat(w,p,from){const L=MT[w],pg=L[p],last=p==L.length-1;
+const prev=p>0?`<button class="b g" onclick="mat(${w},${p-1},'${from}')">◀ Sebelumnya</button>`:`<button class="b g" onclick="${from=='play'?`intro(${w})`:'matPick()'}">✕ Tutup</button>`;
+const next=last?(from=='play'?`<button class="b" onclick="S.seen[${w}]=1;save();begin(${w})">Mulai Lari 🏃</button>`:`<button class="b" onclick="S.seen[${w}]=1;save();matPick()">Selesai ✓</button>`):`<button class="b" onclick="mat(${w},${p+1},'${from}')">Lanjut ▶</button>`;
+const skip=(from=='play'&&S.seen[w]&&!last)?`<button class="b g" onclick="begin(${w})">Lewati</button>`:'';
+$('#mb').innerHTML=`<small>MATERI ${w+1}/4 · ${TN[w]} · ${p+1}/${L.length}</small><h2>${pg.t}</h2><div class="mt">${pg.h}</div><div class="dots">${L.map((_,i)=>`<i class="${i==p?'on':''}"></i>`).join('')}</div><center>${prev}${skip}${next}</center>`;go('sMat');$('#sMat').scrollTop=0}
+let lbB='sMenu';
+function lbUp(wi,v){const key=(S.name||'').toLowerCase()+'|'+klS(),e=S.lb[key]||(S.lb[key]={n:S.name,k:klS(),b:[0,0,0,0]});e.n=S.name;e.k=klS();e.b[wi]=Math.max(e.b[wi]||0,v)}
+function lb(t,back){if(back)lbB=back;t=t||0;const N=['Semua','Translasi','Refleksi','Rotasi','Dilatasi'];
+$('#lt').innerHTML=N.map((n,i)=>`<button class="ch ${i==t?'on':''}" onclick="lb(${i})">${n}</button>`).join('');
+const key=(S.name||'').toLowerCase()+'|'+klS();
+const L=Object.entries(S.lb).map(([k,e])=>({k,n:e.n,kl:e.k,s:t?e.b[t-1]:e.b.reduce((a,b)=>a+b,0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,10);
+$('#ll').innerHTML=L.length?L.map((x,i)=>`<div class="lr ${x.k==key?'me':''}"><b style="width:28px">${['🥇','🥈','🥉'][i]||i+1}</b><span style="flex:1;min-width:0"><b>${esc(x.n)}</b><br><small>Kelas ${esc(x.kl)}</small></span><b>${x.s}</b></div>`).join(''):'<p>Belum ada skor. Selesaikan satu dunia untuk masuk papan peringkat!</p>';go('sLb')}
+/* ===== LOOP ===== */
+let last=performance.now(),fe=16,pt=0;const eS=$('#sChar'),eM=$('#sMenu');
+function loop(n){requestAnimationFrame(loop);try{loop2(n)}catch(e){err(e)}}
+function loop2(n){const dt=Math.min((n-last)/1000,.05);last=n;tm+=dt;
+if(G&&G.on)upd(dt);else{P.position.set(0,0,0);P.rotation.y+=dt*.7;const p=P.userData;p.AL.rotation.x=Math.sin(tm*2)*.15;p.AR.rotation.x=-Math.sin(tm*2)*.15;P.position.y=0;P.visible=true;p.fl.visible=false;p.sh.visible=false;P.rotation.x=0;sc.background=LBG;sc.fog=null;lob.visible=true;lob.userData.an(tm);if(wg&&wg.visible)wg.visible=false;if(chs)chs.visible=false;cam.position.set(0,2.2,5.6);cam.lookAt(0,1.6,0)}
+if(G&&G.on&&wg){wg.visible=true;lob.visible=false}
+vo((G&&G.on)?G.mode=='gate':(eS.classList.contains('on')||eM.classList.contains('on')));
+if(G&&G.on&&G.mode=='run'){fe+=(dt*1000-fe)*.05;if(fe>34&&PR>.75&&tm-pt>2){PR=Math.max(.75,PR-.25);ren.setPixelRatio(PR);rs();pt=tm;fe=16}}
+ren.render(sc,cam)}
+setChar(S.ch);sbU();kcU();
+const stt=()=>{go(S.name?'sMenu':'sName')};stt();requestAnimationFrame(loop);
+</script>
+
+</body></html>
